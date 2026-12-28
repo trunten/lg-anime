@@ -4,7 +4,7 @@ Standalone TV clients for LG webOS 3.5 and Samsung Tizen 8+ adapted from [Koma](
 
 ## Samsung Tizen 8+ · standalone preview
 
-[Download Koma TV 0.2.0 for Samsung](https://raw.githubusercontent.com/trunten/lg-anime/main/samsung/Koma_TV_0.2.0.wgt). The standalone widget targets the 2024 QN90D. Hardware testing is pending. It does not require TizenBrew.
+[Download Koma TV 0.2.1 for Samsung](https://raw.githubusercontent.com/trunten/lg-anime/main/samsung/Koma_TV_0.2.1.wgt). The standalone widget targets the 2024 QN90D. Hardware testing is pending. It does not require TizenBrew.
 
 1. Save the WGT to your phone or computer on the same Wi-Fi as the TV.
 2. In Apps2Samsung TV-Store on the TV, go to Settings → Install your own app. Scan the QR code there or visit http://TV-IP:8077/upload using the TV's local address.
@@ -31,7 +31,7 @@ The feed requires public access to this GitHub repository. Each app update inclu
 
 ## Updating Koma TV
 
-For v0.1.0, open Homebrew Channel, select Koma TV and choose Update to get v0.2.0. From v0.2.0 onwards Koma checks the public GitHub Pages feed at launch and when returning after six hours. A new release shows its notes on Trending or Top rated. Remind me later dismisses the notice until a later check. Diagnostics offers Check for updates and offline Release notes.
+For v0.1.0, open Homebrew Channel, select Koma TV and choose Update to get the latest build. From v0.2.0 onwards Koma checks the public GitHub Pages feed at launch and when returning after six hours. A new release shows its notes on Trending or Top rated. Remind me later dismisses the notice until a later check. Diagnostics offers Check for updates and offline Release notes.
 
 Install update asks Homebrew Channel to download and check the versioned IPK on a rooted LG TV. Installation requires a click. Koma may close during the update. Reopen it and check the version in Diagnostics. If direct installation is unavailable, open Homebrew Channel and select Koma TV → Update. If progress times out, check the installed version before retrying. Direct installation is experimental pending hardware testing.
 

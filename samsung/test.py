@@ -39,7 +39,8 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
     def key(n):
         p.evaluate("n=>document.dispatchEvent(new KeyboardEvent('keydown',{keyCode:n,bubbles:true}))",n)
     def click(s):p.get_by_role('button',name=s,exact=True).click()
-    p.locator('.card').click()
+    p.locator("#fullTitle").get_by_text("Test title").wait_for()
+    p.locator(".card").click()
     p.keyboard.press("Enter")
     p.wait_for_function("() => document.body.classList.contains('using-av')")
     assert p.evaluate("calls.includes('play')")

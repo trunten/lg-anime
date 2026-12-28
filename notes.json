@@ -1,8 +1,8 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "notes": [
-    "Koma checks for new versions when you open the app.",
-    "Read release notes and check again from Diagnostics.",
-    "Install future updates through Homebrew Channel with one click on compatible rooted TVs."
+    "Titles now wrap across two lines on every card.",
+    "Highlight a card to see its full title, format and year above the grid.",
+    "Long titles also resize on the episode screen."
   ]
 }

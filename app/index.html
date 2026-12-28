@@ -85,7 +85,7 @@
       }
       .poster {
         display: block;
-        height: 267px;
+        height: 240px;
         background: linear-gradient(135deg, #514478, #202237);
         overflow: hidden;
         position: relative;
@@ -106,16 +106,42 @@
         font-size: 20px;
       }
       .name {
-        display: block;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
         font-weight: bold;
-        font-size: 23px;
-        padding: 14px;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+        font-size: 22px;
+        line-height: 27px;
+        height: 54px;
+        margin: 10px 11px;
+        white-space: normal;
+        word-wrap: break-word;
         overflow: hidden;
       }
+      #browseLabel {
+        font-size: 23px;
+        font-weight: normal;
+        line-height: 32px;
+        height: 32px;
+        margin: 19px 370px 4px 0;
+        color: #8ee6d0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      #fullTitle {
+        height: 80px;
+        width: 100%;
+        font-size: 40px;
+        font-weight: bold;
+        line-height: 1.09;
+        word-wrap: break-word;
+        overflow: hidden;
+      }
+      #page {margin-top: 14px}
       #grid {
         margin: 0 -12px;
+        clear: both;
       }
       footer {
         position: absolute;

@@ -3,26 +3,26 @@
     {
       "id": "org.koma.uj",
       "title": "Koma TV",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "iconUri": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/icon.png",
       "shortDescription": "Experimental standalone anime client for LG webOS 3.5. Includes local playback and connectivity tests. Live playback is unverified.",
       "manifest": {
         "id": "org.koma.uj",
         "title": "Koma TV",
-        "version": "0.2.0",
+        "version": "0.2.1",
         "iconUri": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/icon.png",
         "type": "web",
         "rootRequired": false,
         "appDescription": "Experimental standalone anime client for LG webOS 3.5. Includes local playback and connectivity tests. Live playback is unverified.",
         "sourceUrl": "https://github.com/trunten/lg-anime",
-        "ipkUrl": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/org.koma.uj_0.2.0_all.ipk",
+        "ipkUrl": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/org.koma.uj_0.2.1_all.ipk",
         "ipkHash": {
-          "sha256": "9c9d3c53d02285912bd44aa5755f04433e1f0cb8c6fb629f1f5dba3123a86ef9"
+          "sha256": "376d5a87c737a3bf74c1d602ac26c666de2989c5269b28053b795698839ab49f"
         },
         "releaseNotes": [
-          "Koma checks for new versions when you open the app.",
-          "Read release notes and check again from Diagnostics.",
-          "Install future updates through Homebrew Channel with one click on compatible rooted TVs."
+          "Titles now wrap across two lines on every card.",
+          "Highlight a card to see its full title, format and year above the grid.",
+          "Long titles also resize on the episode screen."
         ]
       }
     }

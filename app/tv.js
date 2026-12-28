@@ -139,8 +139,20 @@ function serviceCall(p, cb) {
     end("TV service unavailable");
   }
 }
+function fitTitle(node, text, size) {
+  node.textContent = text;
+  node.style.fontSize = size + "px";
+  while ((node.scrollHeight > node.clientHeight || node.scrollWidth > node.clientWidth) && size > 20) {
+    size -= 2;
+    node.style.fontSize = size + "px";
+  }
+}
 function mark(a) {
-  if (!a) return;
+  if (!a || a === focusItem) return;
+  if (a.komaTitle && $("fullTitle")) {
+    fitTitle($("fullTitle"), a.komaTitle, 40);
+    $("browseLabel").textContent = $("browseLabel").contextLabel + a.komaInfo;
+  }
   if (focusItem && focusItem !== a) {
     focusItem.classList.remove("sel");
     focusItem.blur();
@@ -277,13 +289,13 @@ function grid(d, idx) {
       page++;
       home();
     });
-  el(
-    "h1",
-    body,
-    ["Trending now", "Top rated", "Results for “" + q + "”", "My list"][tab] +
-      "   ·   " +
-      page
-  );
+  var label = el("h1", body,
+    ["Trending now", "Top rated", "Results for “" + q + "”", "My list"][tab] + "   ·   " + page);
+  label.id = "browseLabel";
+  label.contextLabel = label.textContent;
+  var heading = el("div", body);
+  heading.id = "fullTitle";
+  heading.setAttribute("aria-live", "polite");
   var g = el("div", body);
   g.id = "grid";
   d.media.forEach(function (m, i) {
@@ -312,7 +324,14 @@ function grid(d, idx) {
             (m.averageScore ? m.averageScore + "%" : "New"),
       "badge"
     );
-    el("span", b, title(m), "name");
+    b.komaTitle = title(m);
+    b.komaInfo = [m.format, m.seasonYear].filter(Boolean).map(function (v) {
+      return "   •   " + v;
+    }).join("");
+    b.setAttribute("aria-label", b.komaTitle);
+    var caption = el("span", b, b.komaTitle, "name");
+    // Keep season labels together when a few characters would spill onto line three.
+    if (caption.scrollHeight > caption.clientHeight) caption.style.fontSize = "20px";
     if (i === (idx || 0)) mark(b);
   });
   if (!d.media.length)
@@ -364,7 +383,7 @@ function detail(which) {
       .filter(Boolean)
       .join("   •   ")
   );
-  el("h1", a, title(m));
+  fitTitle(el("h1", a), title(m), 46);
   el("div", a, m.genres.slice(0, 4).join("   /   "), "meta");
   el(
     "p",

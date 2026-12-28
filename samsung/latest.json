@@ -1,9 +1,9 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "notes": [
-    "Standalone Samsung TV app with its own launcher icon.",
-    "Samsung remote controls, AVPlay streaming and HTML video fallback.",
-    "On-device catalogue lookup, viewing history and TV diagnostics."
+    "Titles now wrap across two lines on every card.",
+    "Highlight a card to see its full title, format and year above the grid.",
+    "Long titles also resize on the episode screen."
   ],
-  "file": "Koma_TV_0.2.0.wgt"
+  "file": "Koma_TV_0.2.1.wgt"
 }

@@ -39,7 +39,7 @@ with tempfile.TemporaryDirectory() as folder:
     (out/'release.js').write_text('var komaRelease='+json.dumps(release)+';')
 
     tv=(app/'tv.js').read_text()
-    tv=section(tv,'function serviceCall(', 'function mark(', '''function serviceCall(p, cb) {
+    tv=section(tv,'function serviceCall(', 'function fitTitle(', '''function serviceCall(p, cb) {
   var token = seq;
   samsung.call(p, function(err,d){if (token===seq || p.action==="updates") cb(err,d);});
 }

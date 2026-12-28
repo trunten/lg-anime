@@ -12,6 +12,8 @@ with sync_playwright() as pw:
  p.goto((Path('app/index.html').resolve()).as_uri())
  k=p.keyboard.press
  assert p.locator('.card').count()==12
+ assert p.locator("#fullTitle").inner_text()=="Series 0"
+ k("ArrowRight"); assert p.locator("#fullTitle").inner_text()=="Series 1"; k("ArrowLeft")
  k('ArrowRight');k('ArrowDown');k('Enter')
  assert p.locator('h1').inner_text()=='Series 7'
  k('Enter');p.wait_for_function('video.currentTime>0.1',timeout=6000)
