@@ -1,0 +1,22 @@
+name: Retire merged Pages branch
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/retire-old-pages.yml]
+permissions:
+  contents: write
+jobs:
+  retire:
+    if: github.repository == 'trunten/lg-anime'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove only the merged and unchanged deployment branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          old=81c8ac6edcb6aff4031fca69f61447b4d0cbef20
+          test "$(gh api repos/trunten/lg-anime/compare/$old...main --jq .behind_by)" = 0
+          git init -q
+          gh auth setup-git
+          git push --force-with-lease=refs/heads/gh-pages:$old https://github.com/trunten/lg-anime.git :refs/heads/gh-pages
