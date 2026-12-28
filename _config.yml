@@ -1,0 +1,9 @@
+exclude:
+  - app
+  - service
+  - README.md
+  - LICENSE
+  - assets.sh
+  - smoke.py
+  - live.js
+  - homebrew

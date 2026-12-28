@@ -6,6 +6,10 @@ A standalone LG webOS 3.5 client adapted from [Koma](https://github.com/Braedenn
 
 In Homebrew Channel open Settings → Repositories → Add repository. Enter the complete URL below and keep the default repository enabled.
 
+    https://trunten.github.io/lg-anime/
+
+Once Pages is enabled on main at the repository root, the short address serves the contents of apps.json directly. Keep the trailing slash. If your client needs an explicit JSON address or Pages is offline, use the original feed instead.
+
     https://raw.githubusercontent.com/trunten/lg-anime/main/apps.json
 
 Return to the app list, reopen Homebrew Channel if needed, and select Koma TV → Install. Updates use this same feed. Start with Diagnostics → Play local test, then Check connections. Both checks are independent of live video playback.
