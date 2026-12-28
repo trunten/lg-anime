@@ -2,7 +2,17 @@
 
 A standalone LG webOS 3.5 client adapted from [Koma](https://github.com/Braedennn/Koma-Stream). Unofficial, MIT licensed. No PC or companion service is needed while watching. The packaged JavaScript service handles metadata on the TV. A browser fallback is subject to CORS. Internet access is needed except for the local decoder check.
 
-## Install and try
+## Homebrew Channel on a rooted TV
+
+In Homebrew Channel open Settings → Repositories → Add repository. Enter the complete URL below and keep the default repository enabled.
+
+    https://raw.githubusercontent.com/trunten/lg-anime/main/apps.json
+
+Return to the app list, reopen Homebrew Channel if needed, and select Koma TV → Install. Updates use this same feed. Start with Diagnostics → Play local test, then Check connections. Both checks are independent of live video playback.
+
+The feed requires public access to this GitHub repository. For a new build, commit a versioned IPK under homebrew/ and update both versions, the download URL and the SHA-256 in apps.json together. Keep previous package URLs intact for cached clients.
+
+## Install and try via Developer Mode (unrooted TVs)
 
 Enable Developer Mode on the TV and pair it with your computer. Install the IPK with webOS Dev Manager or the webOS CLI using your configured device name.
 
