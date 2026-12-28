@@ -20,14 +20,14 @@ svc.register("lookup", function (msg) {
   function get(host, path, body, next, raw) {
     if (sent) return;
     var h = {
-      "User-Agent": "KomaTV/0.1",
+      "User-Agent": "KomaTV/0.2",
       Accept: raw ? "text/vtt" : "application/json",
       "Accept-Encoding": "identity"
     };
     if (body) {
       h["Content-Type"] = "application/json";
       h["Content-Length"] = Buffer.byteLength(body);
-    } else h.Referer = "https://xanime.me/";
+    } else if (host !== "trunten.github.io") h.Referer = "https://xanime.me/";
     var req = https.request(
       {
         hostname: host,

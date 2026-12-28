@@ -4,3 +4,4 @@ app/*.png
 app/check.mp4
 app/browser.js
 service/roots.json
+app/release.js

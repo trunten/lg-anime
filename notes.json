@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "notes": [
+    "Koma checks for new versions when you open the app.",
+    "Read release notes and check again from Diagnostics.",
+    "Install future updates through Homebrew Channel with one click on compatible rooted TVs."
+  ]
+}

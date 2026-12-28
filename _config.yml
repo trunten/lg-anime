@@ -9,3 +9,5 @@ exclude:
   - homebrew
   - release.py
   - AGENTS.md
+  - notes.json
+  - test_updates.py

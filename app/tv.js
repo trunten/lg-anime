@@ -114,7 +114,7 @@ function serviceCall(p, cb) {
     clearTimeout(timer);
     var i = bridges.indexOf(bridge);
     if (i >= 0) bridges.splice(i, 1);
-    if (s === seq) cb(err, result);
+    if (s === seq || p.action === "updates") cb(err, result);
   }
   timer = setTimeout(function () {
     end("Service timeout");
@@ -196,6 +196,7 @@ function count(m) {
   return m.nextAiringEpisode ? m.nextAiringEpisode.episode - 1 : m.episodes;
 }
 function home() {
+  setTimeout(komaUpdates.notify, 0);
   reset("home");
   if (tab === 4) return diagnostics();
   if (tab === 2 && !q) {
@@ -261,6 +262,7 @@ function home() {
   });
 }
 function grid(d, idx) {
+  setTimeout(komaUpdates.notify, 0);
   reset("grid");
   listing = d;
   var pager = el("div", body);
@@ -598,7 +600,7 @@ function diagnostics() {
   el(
     "div",
     body,
-    "Koma TV  0.1.0    /    " + navigator.userAgent.slice(0, 115),
+    "Koma TV  " + komaRelease.version + "    /    " + navigator.userAgent.slice(0, 115),
     "meta"
   );
   el(
@@ -635,6 +637,8 @@ function diagnostics() {
       );
     });
   });
+  btn(body, "Check for updates", komaUpdates.check);
+  btn(body, "Release notes", komaUpdates.notes);
   el("div", body, log.join("\n"), "").id = "test";
 }
 function back() {
@@ -731,3 +735,4 @@ document.addEventListener("visibilitychange", function () {
   }
 });
 home();
+komaUpdates.start();

@@ -16,9 +16,15 @@ Return to the app list, reopen Homebrew Channel if needed, and select Koma TV â†
 
 The feed requires public access to this GitHub repository. Each app update includes a Homebrew release on main. Keep previous package URLs intact for cached clients.
 
+## Updating Koma TV
+
+For v0.1.0, open Homebrew Channel, select Koma TV and choose Update to get v0.2.0. From v0.2.0 onwards Koma checks the public GitHub Pages feed at launch and when returning after six hours. A new release shows its notes on Trending or Top rated. Remind me later dismisses the notice until a later check. Diagnostics offers Check for updates and offline Release notes.
+
+Install update asks Homebrew Channel to download and check the versioned IPK on a rooted LG TV. Installation requires a click. Koma may close during the update. Reopen it and check the version in Diagnostics. If direct installation is unavailable, open Homebrew Channel and select Koma TV â†’ Update. If progress times out, check the installed version before retrying. Direct installation is experimental pending hardware testing.
+
 ## Publish a Homebrew update
 
-1. Bump the version in app/appinfo.json and any version labels. Build a fresh IPK using the instructions below.
+1. Bump the versions in app/appinfo.json, service/package.json and notes.json. Write up to four short release notes in notes.json and rerun sh assets.sh. Build a fresh IPK using the instructions below.
 2. Run `python3 release.py org.koma.uj_VERSION_all.ipk` with the actual filename on Linux with dpkg-deb. This checks the embedded metadata, copies the versioned package into homebrew/ and updates apps.json.
 3. Commit the source, apps.json and the new IPK together on main. Use `git add -f homebrew/org.koma.uj_VERSION_all.ipk` because the repository ignores build products by default.
 4. After the Pages deployment, run `python3 release.py --live`. This checks the public feed and compares the downloaded IPK with the release checksum and local package.
@@ -54,4 +60,5 @@ Use Linux with modern Node.js, npm, ImageMagick 6, FFmpeg with libx264 and drawt
 Optional checks after generating assets. The browser check needs Python Playwright and Chromium with H.264 playback. The live metadata check uses curl and does not download video.
 
     CHROME=/usr/bin/chromium python smoke.py
+    CHROME=/usr/bin/chromium python test_updates.py
     node live.js

@@ -40,6 +40,8 @@ exports.run = function (p, get, done) {
   var q = String(p.q || "").slice(0, 100),
     id = +p.id,
     ep = +p.ep;
+  if (p.action === "updates")
+    return get("trunten.github.io", "/lg-anime/apps.json", null, done);
   if (p.action === "list") {
     var query =
       "query($q:String,$page:Int){Page(page:$page,perPage:12){pageInfo{hasNextPage}media(type:ANIME,isAdult:false,search:$q,sort:" +

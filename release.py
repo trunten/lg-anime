@@ -15,6 +15,7 @@ data = json.loads(feed.read_text())
 pkg, = [p for p in data['packages'] if p['id'] == app['id']]
 manifest = pkg['manifest']
 version = app['version']
+release = json.loads((root / 'notes.json').read_text())
 name = f"{app['id']}_{version}_all.ipk"
 dest = root / 'homebrew' / name
 url = 'https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/' + name
@@ -47,7 +48,15 @@ def validate(path):
             check(obj['version'] == version, 'Rebuild the IPK for ' + version)
 
 
+check(release['version'] == version, 'Update notes.json for the release')
+notes = release['notes']
+check(isinstance(notes, list) and 1 <= len(notes) <= 4 and
+      all(isinstance(n, str) and 0 < len(n) <= 115 for n in notes),
+      'Use one to four short release notes (115 characters each)')
+
 if sys.argv[1:] == ['--live']:
+    check(json.loads(download(site + 'apps.json')) == data, 'Update feed is stale')
+    check(manifest['releaseNotes'] == notes, 'Release notes mismatch')
     check(json.loads(download(site)) == data, 'Pages feed differs from apps.json')
     check(pkg['version'] == manifest['version'] == version, 'Version mismatch')
     check(manifest['ipkUrl'] == url, 'Unexpected package URL')
@@ -68,6 +77,7 @@ elif len(sys.argv) == 2:
         dest.parent.mkdir(exist_ok=True)
         shutil.copyfile(source, dest)
     pkg['version'] = manifest['version'] = version
+    manifest['releaseNotes'] = notes
     manifest['ipkUrl'] = url
     manifest['ipkHash']['sha256'] = digest
     feed.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')

@@ -5,3 +5,4 @@ convert -size 256x256 xc:'#191b2c' -fill '#bda5ff' -draw 'polygon 48,44 87,44 87
 convert app/large.png -resize 80x80 app/icon.png
 ffmpeg -y -loglevel error -f lavfi -i 'testsrc2=s=1280x720:r=25:d=12' -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='KOMA   /   720p    •    %{pts\\:hms}':fontsize=40:box=1:boxcolor=black:fontcolor=white:x=(w-tw)/2:y=(h-th)/2" -an -c:v libx264 -profile:v main -crf 29 -movflags +faststart app/check.mp4
 (echo 'var browserCore={};(function(exports){'; cat service/core.js; echo '})(browserCore);') >app/browser.js
+node -e "require('fs').writeFileSync('app/release.js','var komaRelease = '+JSON.stringify(require('./notes.json'))+';')"
