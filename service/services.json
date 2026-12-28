@@ -1,0 +1,11 @@
+{
+  "id": "org.koma.uj.service",
+  "description": "Koma TV lookup",
+  "services": [
+    {
+      "name": "org.koma.uj.service",
+      "description": "Catalogue and episode lookup",
+      "commands": [{ "name": "lookup" }]
+    }
+  ]
+}

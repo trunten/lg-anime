@@ -1,0 +1,36 @@
+# Koma TV · UJ630V experimental build
+
+A standalone LG webOS 3.5 client adapted from [Koma](https://github.com/Braedennn/Koma-Stream). Unofficial, MIT licensed. No PC or companion service is needed while watching. The packaged JavaScript service handles metadata on the TV. A browser fallback is subject to CORS. Internet access is needed except for the local decoder check.
+
+## Install and try
+
+Enable Developer Mode on the TV and pair it with your computer. Install the IPK with webOS Dev Manager or the webOS CLI using your configured device name.
+
+    ares-install -d mytv org.koma.uj_0.1.0_all.ipk
+    ares-launch -d mytv org.koma.uj
+
+Open Diagnostics and choose Play local test. Expect 12 seconds of silent moving colour bars with a running timer. Check connections tests AniList and a sample episode lookup. It doesn't play the stream. Then try a title you have permission to view. If it fails, take a photo of Diagnostics before closing the app. A successful lookup only confirms a link was returned.
+
+Use arrows and OK or the pointer. Back returns to the previous view. Select an episode with the ±1 and ±10 buttons. Sub/Dub and Autoplay are toggles. During playback use OK to pause and left/right to seek by ten seconds. My list includes saved titles and viewing progress.
+
+## Scope and limitations
+
+- New ES5 interface with AniList trending, top rated and search. Local preferences, last trending page and viewing progress are stored on the TV. Search terms are sent to AniList. Selected titles and episode requests go to Xanime. Posters, captions and video are fetched from their respective hosts.
+- Only Koma's Xanime lookup is adapted, from server/stream-providers.js. Exact AniList or fallback MAL identifiers are required. The native player requests HLS directly. WebVTT captions are experimental. No AniVault, account sync, downloads, automatic intro skipping, manga or upscaling.
+- The catalogue and episode metadata responded in development. One playlist request returned HTTP 403. This build may find episodes that won't play. TV installation, TLS, remote behaviour and streaming remain unverified on hardware. Older TV firmware may reject current certificates or codecs. Certificate verification stays enabled.
+- Browser tests use simulated metadata and a generated H.264 test video. They cannot validate the TV service or live video.
+
+## Build from source
+
+Use Linux with modern Node.js, npm, ImageMagick 6, FFmpeg with libx264 and drawtext, and DejaVu Sans. Generated assets include a test video, icons, the browser fallback and Node's public TLS root certificates. Run the script again after changing service/core.js.
+
+    npm install -g @webos-tools/cli@3.2.6
+    ares-config --profile tv
+    sh assets.sh
+    ares-package app service
+    ares-package -I org.koma.uj_0.1.0_all.ipk
+
+Optional checks after generating assets. The browser check needs Python Playwright and Chromium with H.264 playback. The live metadata check uses curl and does not download video.
+
+    CHROME=/usr/bin/chromium python smoke.py
+    node live.js

@@ -1,0 +1,13 @@
+{
+  "id": "org.koma.uj",
+  "version": "0.1.0",
+  "vendor": "Community port",
+  "type": "web",
+  "main": "index.html",
+  "title": "Koma TV",
+  "icon": "icon.png",
+  "largeIcon": "large.png",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "bgColor": "#10111c"
+}

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Koma TV</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #10111c;
+        background: radial-gradient(ellipse at 88% 0%, #2c2549, #10111c 70%);
+        color: #f4f4fc;
+        font:
+          28px Arial,
+          sans-serif;
+        height: 1080px;
+        overflow: hidden;
+      }
+      main {
+        padding: 52px 82px;
+      }
+      header {
+        height: 108px;
+        border-bottom: 2px solid #373649;
+      }
+      header img {
+        width: 70px;
+        vertical-align: middle;
+      }
+      strong {
+        letter-spacing: 8px;
+        font-size: 38px;
+        margin: 0 65px 0 12px;
+        vertical-align: middle;
+      }
+      button,
+      input {
+        vertical-align: middle;
+        outline: none;
+        font: 26px Arial;
+        border: none;
+        border-radius: 12px;
+        color: inherit;
+        background: #292a3e;
+        padding: 18px 28px;
+        margin: 5px 12px 5px 0;
+      }
+      button.active {
+        color: #82f4d6;
+        background: #1b393c;
+      }
+      button.sel,
+      input.sel {
+        background: #cab5ff;
+        color: #15132a;
+        box-shadow:
+          0 0 0 4px #10111c,
+          0 0 0 8px #e2d8ff;
+      }
+      h1 {
+        font-size: 46px;
+        margin: 29px 0 20px;
+      }
+      small,
+      .meta {
+        color: #8ee6d0;
+        font-size: 23px;
+        letter-spacing: 1px;
+      }
+      p {
+        line-height: 1.45;
+        color: #c4c4d8;
+        margin: 16px 0 30px;
+      }
+      .card {
+        display: inline-block;
+        width: 267px;
+        margin: 10px 12px 15px;
+        padding: 0;
+        background: #202237;
+        overflow: hidden;
+        text-align: left;
+      }
+      .poster {
+        display: block;
+        height: 267px;
+        background: linear-gradient(135deg, #514478, #202237);
+        overflow: hidden;
+        position: relative;
+      }
+      .poster img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .badge {
+        position: absolute;
+        bottom: 10px;
+        left: 12px;
+        background: #141523;
+        color: #a2f6de;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 20px;
+      }
+      .name {
+        display: block;
+        font-weight: bold;
+        font-size: 23px;
+        padding: 14px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      #grid {
+        margin: 0 -12px;
+      }
+      footer {
+        position: absolute;
+        bottom: 31px;
+        left: 82px;
+        color: #abaac2;
+        font-size: 23px;
+      }
+      .cover {
+        float: left;
+        width: 440px;
+        height: 632px;
+        object-fit: cover;
+        margin: 0 60px 0 0;
+        border-radius: 20px;
+        background: #25253e;
+      }
+      article {
+        margin-top: 64px;
+      }
+      article h1 {
+        max-height: 112px;
+        overflow: hidden;
+      }
+      article p {
+        height: 160px;
+        overflow: hidden;
+      }
+      input {
+        width: 800px;
+        background: #393950;
+      }
+      #note {
+        color: #ffdc98;
+        margin-top: 20px;
+      }
+      #screen {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: black;
+      }
+      video {
+        width: 100%;
+        height: 100%;
+      }
+      #bar {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 60px 75px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.96));
+        text-shadow: 0 2px 4px black;
+      }
+      #caption {
+        position: absolute;
+        bottom: 18%;
+        text-align: center;
+        width: 100%;
+        font: bold 44px Arial;
+        white-space: pre-line;
+        text-shadow:
+          2px 2px 3px black,
+          -2px -2px 3px black;
+      }
+      #test {
+        line-height: 1.75;
+        color: #cdc8e2;
+        white-space: pre-line;
+        margin: 28px 0;
+      }
+      #page {
+        float: right;
+      }
+      #page button {
+        font-size: 21px;
+        padding: 10px 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header id="nav"></header>
+      <section id="body"></section>
+      <div id="note"></div>
+      <footer>Arrows to move　 •　 OK to select　 •　 Back to return</footer>
+    </main>
+    <div id="screen">
+      <video id="v"></video>
+      <div id="caption"></div>
+      <div id="bar"></div>
+    </div>
+    <script src="browser.js"></script>
+    <script src="tv.js"></script>
+  </body>
+</html>
