@@ -1,13 +1,15 @@
 exclude:
-  - app
-  - service
+  - app/
+  - service/
   - README.md
   - LICENSE
   - assets.sh
   - smoke.py
   - live.js
-  - homebrew
+  - homebrew/
   - release.py
   - AGENTS.md
   - notes.json
   - test_updates.py
+include:
+  - apps.json
