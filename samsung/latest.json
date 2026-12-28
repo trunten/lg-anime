@@ -1,0 +1,9 @@
+{
+  "version": "0.2.0",
+  "notes": [
+    "Standalone Samsung TV app with its own launcher icon.",
+    "Samsung remote controls, AVPlay streaming and HTML video fallback.",
+    "On-device catalogue lookup, viewing history and TV diagnostics."
+  ],
+  "file": "Koma_TV_0.2.0.wgt"
+}

@@ -1,8 +1,21 @@
-# Koma TV · UJ630V experimental build
+# Koma TV · LG webOS and Samsung Tizen
 
-A standalone LG webOS 3.5 client adapted from [Koma](https://github.com/Braedennn/Koma-Stream). Unofficial, MIT licensed. No PC or companion service is needed while watching. The packaged JavaScript service handles metadata on the TV. A browser fallback is subject to CORS. Internet access is needed except for the local decoder check.
+Standalone TV clients for LG webOS 3.5 and Samsung Tizen 8+ adapted from [Koma](https://github.com/Braedennn/Koma-Stream). Unofficial, MIT licensed. No PC or companion service is needed while watching. The packaged JavaScript service handles metadata on the TV. A browser fallback is subject to CORS. Internet access is needed except for the local decoder check.
 
-## Homebrew Channel on a rooted TV
+## Samsung Tizen 8+ · standalone preview
+
+[Download Koma TV 0.2.0 for Samsung](https://raw.githubusercontent.com/trunten/lg-anime/main/samsung/Koma_TV_0.2.0.wgt). The standalone widget targets the 2024 QN90D. Hardware testing is pending. It does not require TizenBrew.
+
+1. Save the WGT to your phone or computer on the same Wi-Fi as the TV.
+2. In Apps2Samsung TV-Store on the TV, go to Settings → Install your own app. Scan the QR code there or visit http://TV-IP:8077/upload using the TV's local address.
+3. Send the file. Confirm Koma TV, package KomaTVqn90, then choose Install on this TV. An armed TV-Store signs the widget locally. Keep the same author certificate for future updates.
+4. Open Koma TV from Samsung Apps. In Diagnostics try Play local test and Check connections, then test an episode you have permission to watch. Navigation, AVPlay and installation need verification on the physical TV.
+
+The Samsung build checks its own [release feed](https://trunten.github.io/lg-anime/samsung/latest.json) and shows release notes. For updates upload the new widget through TV-Store. The LG Homebrew feed remains separate. A bundled lookup service listens only on the TV's loopback interface. Samsung AVPlay handles streams with HTML video fallback.
+
+To build the Samsung widget, run sh assets.sh and then python3 samsung/build.py at the repository root. Run CHROME=/usr/bin/chromium python3 samsung/test.py with Playwright for the simulated device checks. Keep samsung/config.xml and samsung/latest.json in sync when making a new release and retain previous widgets.
+
+## LG Homebrew Channel on a rooted TV
 
 In Homebrew Channel open Settings → Repositories → Add repository. Enter the complete URL below and keep the default repository enabled.
 

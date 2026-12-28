@@ -13,3 +13,4 @@ exclude:
   - test_updates.py
 include:
   - apps.json
+  - samsung/latest.json

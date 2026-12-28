@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://github.com/trunten/lg-anime/samsung" version="0.2.0" viewmodes="maximized">
+  <name>Koma TV</name>
+  <icon src="icon.png"/>
+  <content src="index.html"/>
+  <feature name="http://tizen.org/feature/screen.size.all"/>
+  <feature name="http://tizen.org/feature/web.service"/>
+  <tizen:application id="KomaTVqn90.Player" package="KomaTVqn90" required_version="8.0"/>
+  <access origin="*" subdomains="true"/>
+  <tizen:allow-mixed-content>true</tizen:allow-mixed-content>
+  <tizen:content-security-policy>default-src 'self'; script-src 'self' file:; style-src 'self' 'unsafe-inline'; media-src 'self' https: blob:; img-src 'self' https: data:; connect-src https: http://127.0.0.1:18746; object-src 'self'</tizen:content-security-policy>
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+  <tizen:privilege name="http://developer.samsung.com/privilege/productinfo"/>
+  <tizen:service id="KomaTVqn90.Lookup" auto-restart="false">
+    <tizen:content src="service/index.js"/>
+    <tizen:name>Koma TV lookup</tizen:name>
+    <tizen:description>Catalogue and episode lookup on this TV</tizen:description>
+  </tizen:service>
+  <tizen:profile name="tv-samsung"/>
+  <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="enable" encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>
