@@ -7,3 +7,5 @@ exclude:
   - smoke.py
   - live.js
   - homebrew
+  - release.py
+  - AGENTS.md

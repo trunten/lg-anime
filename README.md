@@ -8,13 +8,20 @@ In Homebrew Channel open Settings → Repositories → Add repository. Enter the
 
     https://trunten.github.io/lg-anime/
 
-GitHub Pages publishes from the root of the gh-pages branch. The short address serves the contents of apps.json directly. Keep the trailing slash. If your client needs an explicit JSON address or Pages is offline, use the original feed instead.
+GitHub Pages publishes from the root of the main branch. The short address serves the contents of apps.json directly. Keep the trailing slash. If your client needs an explicit JSON address or Pages is offline, use the original feed instead.
 
     https://raw.githubusercontent.com/trunten/lg-anime/main/apps.json
 
 Return to the app list, reopen Homebrew Channel if needed, and select Koma TV → Install. Updates use this same feed. Start with Diagnostics → Play local test, then Check connections. Both checks are independent of live video playback.
 
-The feed requires public access to this GitHub repository. For a new build, commit a versioned IPK under homebrew/ and update both versions, the download URL and the SHA-256 in apps.json together. After pushing main, fast-forward gh-pages to the same commit to publish the new feed. Keep previous package URLs intact for cached clients.
+The feed requires public access to this GitHub repository. Each app update includes a Homebrew release on main. Keep previous package URLs intact for cached clients.
+
+## Publish a Homebrew update
+
+1. Bump the version in app/appinfo.json and any version labels. Build a fresh IPK using the instructions below.
+2. Run `python3 release.py org.koma.uj_VERSION_all.ipk` with the actual filename on Linux with dpkg-deb. This checks the embedded metadata, copies the versioned package into homebrew/ and updates apps.json.
+3. Commit the source, apps.json and the new IPK together on main. Use `git add -f homebrew/org.koma.uj_VERSION_all.ipk` because the repository ignores build products by default.
+4. After the Pages deployment, run `python3 release.py --live`. This checks the public feed and compares the downloaded IPK with the release checksum and local package.
 
 ## Install and try via Developer Mode (unrooted TVs)
 
