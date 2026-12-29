@@ -3,26 +3,25 @@
     {
       "id": "org.koma.uj",
       "title": "Koma TV",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "iconUri": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/icon.png",
       "shortDescription": "Experimental standalone anime client for LG webOS 3.5. Includes local playback and connectivity tests. Live playback is unverified.",
       "manifest": {
         "id": "org.koma.uj",
         "title": "Koma TV",
-        "version": "0.2.1",
+        "version": "0.2.2",
         "iconUri": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/icon.png",
         "type": "web",
         "rootRequired": false,
         "appDescription": "Experimental standalone anime client for LG webOS 3.5. Includes local playback and connectivity tests. Live playback is unverified.",
         "sourceUrl": "https://github.com/trunten/lg-anime",
-        "ipkUrl": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/org.koma.uj_0.2.1_all.ipk",
+        "ipkUrl": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/org.koma.uj_0.2.2_all.ipk",
         "ipkHash": {
-          "sha256": "376d5a87c737a3bf74c1d602ac26c666de2989c5269b28053b795698839ab49f"
+          "sha256": "dbd6240f8d47aa1ba3caf0b5b195000d8b406db3f1046a907024b7d1a95ebe08"
         },
         "releaseNotes": [
-          "Titles now wrap across two lines on every card.",
-          "Highlight a card to see its full title, format and year above the grid.",
-          "Long titles also resize on the episode screen."
+          "Fixes a blank screen at launch on older LG webOS TVs.",
+          "If the menu cannot start, Koma shows the error and a retry button."
         ]
       }
     }

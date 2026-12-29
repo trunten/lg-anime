@@ -1,8 +1,7 @@
 {
-  "version": "0.2.1",
+  "version": "0.2.2",
   "notes": [
-    "Titles now wrap across two lines on every card.",
-    "Highlight a card to see its full title, format and year above the grid.",
-    "Long titles also resize on the episode screen."
+    "Fixes a blank screen at launch on older LG webOS TVs.",
+    "If the menu cannot start, Koma shows the error and a retry button."
   ]
 }

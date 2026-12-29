@@ -219,12 +219,12 @@ function home() {
     control(field, function () {
       field.focus();
     });
-    function submit() {
+    var submit = function () {
       if (field.value.trim()) {
         q = field.value.trim();
         home();
       }
-    }
+    };
     btn(body, "Search", submit);
     field.onkeydown = function (e) {
       if (e.keyCode === 13) {
@@ -755,3 +755,4 @@ document.addEventListener("visibilitychange", function () {
 });
 home();
 komaUpdates.start();
+window.komaStarted();

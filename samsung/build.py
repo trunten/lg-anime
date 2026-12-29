@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as folder:
     (out/'service').mkdir()
     for name in ['config.xml','runtime.js']:
         shutil.copy(here/name,out/name)
-    for name in ['Koma-LICENSE.txt','check.mp4','browser.js']:
+    for name in ['Koma-LICENSE.txt','check.mp4','browser.js','startup.js']:
         shutil.copy(app/name,out/name)
     subprocess.run(['convert',str(app/'large.png'),'-resize','117x117','-depth','8',str(out/'icon.png')],check=True)
     shutil.copy(here/'service.js',out/'service/index.js')
