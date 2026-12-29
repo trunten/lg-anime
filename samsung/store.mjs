@@ -23,6 +23,22 @@ export function manifest(m, now) {
     providers:[{id:"koma-tv",category:"media",url:metadata,source_url:github,displayName:"Koma TV",
       take:1,ok:true,latestTag:release.tag_name,releases:[release]}]};
 }
+// Workers on this compatibility date support manual redirects. Reject 3xx
+// responses explicitly so neither upstream can redirect signing elsewhere.
+async function release() {
+  for (const url of [metadata,"https://trunten.github.io/lg-anime/samsung/latest.json"]) {
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),5000);
+    try {
+      const r=await fetch(url,{redirect:"manual",signal:controller.signal,
+        headers:{"User-Agent":"KomaTV-Repository"},cf:{cacheTtl:120,cacheEverything:true}});
+      if (r.status===200) return manifest(await r.json(),Date.now());
+    } catch {
+      // Timeout, network error or malformed metadata. Try the other fixed origin.
+    } finally { clearTimeout(timer); }
+  }
+  throw Error("No valid release");
+}
 let key;
 export default {
   async fetch(req,env) {
@@ -32,9 +48,7 @@ export default {
     if(path==="/repository.pem")return new Response(env.PUBLIC_KEY,{headers:{...headers,"content-type":"text/plain"}});
     if(path!=="/repository.json"&&path!=="/repository.json.signed")return new Response(null,{status:404});
     try {
-      const r=await fetch(metadata,{redirect:"error",cf:{cacheTtl:120,cacheEverything:true}});
-      if(!r.ok)throw Error("No release");
-      const data=JSON.stringify(manifest(await r.json(),Date.now()),null,2)+"\n";
+      const data=JSON.stringify(await release(),null,2)+"\n";
       if (path==="/repository.json")return new Response(data,{headers:{...headers,"content-type":"application/json"}});
       if(!key)key=await crypto.subtle.importKey("pkcs8",bytes(env.SIGNING_KEY),algorithm,false,["sign"]);
       const signature=await crypto.subtle.sign(algorithm,key,new TextEncoder().encode(data));
