@@ -1,4 +1,4 @@
-// Public, read-only Apps2Samsung v1 repository. Only the fixed main-branch feed can publish.
+// Public, read-only Apps2Samsung v1 repository. Only the two fixed main-branch feeds can publish.
 const github = "https://github.com/trunten/lg-anime";
 const raw = "https://raw.githubusercontent.com/trunten/lg-anime/main/samsung/";
 const metadata = raw + "latest.json";
@@ -17,27 +17,49 @@ export function manifest(m, now) {
   const asset={name:file,browser_download_url:raw+file,size:s.size,digest:"sha256:"+s.sha256,
     package_version:v,app_id:"KomaTVqn90.Player",package_id:"KomaTVqn90",required_version:s.required};
   const release={tag_name:"v"+v,name:"Koma TV "+v,published_at:s.published,assets:[asset]};
-  return {schemaVersion:1,repository:{id:"io.github.trunten.koma",name:"Koma TV",maintainer:"trunten",
-    description:"Standalone Koma TV releases for Samsung Tizen.",homepage:github},
+  return {schemaVersion:1,repository:{id:"io.github.trunten.koma",name:"Trunten TV",maintainer:"trunten",
+    description:"Koma TV and Matchday for Samsung Tizen.",homepage:github},
     generatedAt:new Date(Math.floor(now/300000)*300000).toISOString(),
     providers:[{id:"koma-tv",category:"media",url:metadata,source_url:github,displayName:"Koma TV",
       take:1,ok:true,latestTag:release.tag_name,releases:[release]}]};
 }
 // Workers on this compatibility date support manual redirects. Reject 3xx
 // responses explicitly so neither upstream can redirect signing elsewhere.
-async function release() {
-  for (const url of [metadata,"https://trunten.github.io/lg-anime/samsung/latest.json"]) {
+const matchRepo="https://github.com/trunten/matchday";
+const matchRaw="https://raw.githubusercontent.com/trunten/matchday/main/samsung/";
+export function matchProvider(m){
+  const {version:v,file,store:s}=m;
+  if(typeof v!=="string" || !/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(v) ||
+    (file!=="Matchday-"+v+".wgt" && !(v==="4.2.0" && file==="PL-Extended-Highlights-v4.2.wgt"))) throw Error("Invalid Matchday release");
+  // Use the same strict size, digest, timestamp and Tizen checks as Koma.
+  const checked=manifest({version:v,store:s,file:"Koma_TV_"+v+".wgt"},0).providers[0];
+  const entry=checked.releases[0];
+  entry.name="Matchday "+v;
+  Object.assign(entry.assets[0],{name:file,browser_download_url:matchRaw+file,
+    app_id:"PLExtHigh1.PLExtendedHighlights",package_id:"PLExtHigh1"});
+  return {...checked,id:"matchday",displayName:"Matchday",url:matchRaw+"latest.json",source_url:matchRepo};
+}
+async function readRelease(urls,parse) {
+  for (const url of urls) {
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),5000);
     try {
       const r=await fetch(url,{redirect:"manual",signal:controller.signal,
         headers:{"User-Agent":"KomaTV-Repository"},cf:{cacheTtl:120,cacheEverything:true}});
-      if (r.status===200) return manifest(await r.json(),Date.now());
+      if (r.status===200) return parse(await r.json());
     } catch {
       // Timeout, network error or malformed metadata. Try the other fixed origin.
     } finally { clearTimeout(timer); }
   }
   throw Error("No valid release");
+}
+async function release(){
+  const [k,m]=await Promise.all([
+    readRelease([metadata,"https://trunten.github.io/lg-anime/samsung/latest.json"],data=>manifest(data,Date.now())),
+    readRelease([matchRaw+"latest.json","https://trunten.github.io/matchday/samsung/latest.json"],matchProvider).catch(()=>null)
+  ]);
+  if(m) k.providers.push(m);
+  return k;
 }
 let key;
 export default {

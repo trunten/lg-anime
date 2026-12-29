@@ -50,11 +50,11 @@ Add this signed source once in Apps2Samsung on your phone or computer.
 https://koma.trunten-atp.workers.dev/k.signed
 ```
 
-The original `/repository.json.signed` URL remains valid. Both paths serve the same signed catalogue directly using the same key. Add only one.
+The original `/repository.json.signed` URL remains valid. Both paths serve the same signed catalogue directly using the same key. Add only one. The existing source ID and public key are unchanged. The same catalogue also offers Matchday. The two applications have separate package IDs and update independently.
 
-1. Open **Your sources** and add the URL above. Check **Koma TV** by **trunten** and compare the full key fingerprint below.
+1. Open **Your sources** and add the URL above. Check **Trunten TV** by **trunten** and compare the full key fingerprint below.
 2. Select your TV and use **Send sources to TV** under TV-Store or Toolbox. Confirm **Add source** on the TV after checking the fingerprint again.
-3. Open TV-Store, find **Koma TV** from the Koma TV source and install it. If the previous copy was uploaded manually, choose **Install from Koma TV instead** when offered. Keep the same author certificate and avoid uninstalling first, which can erase local data.
+3. Open TV-Store, find **Koma TV** from the Trunten TV source and install it. If the previous copy was uploaded manually, choose **Install from Trunten TV instead** when offered. Keep the same author certificate and avoid uninstalling first, which can erase local data.
 4. Use **Update** or **Update all** in TV-Store for future releases. From Koma 0.5.1 onwards the update prompt can open the app listing directly on TV-Store 0.3.28 or newer. If it opens the main store, choose Koma TV there.
 
 Public key fingerprint (SHA-256)
@@ -80,7 +80,7 @@ To build the Samsung widget, run sh assets.sh and then python3 samsung/build.py 
 
 The Samsung build writes the final widget size, SHA-256, Tizen requirement and build date into samsung/latest.json. Commit the versioned widget and generated feed together. Never replace published widget bytes under the same version. Run `node samsung/check_store.mjs` before publishing and `node samsung/check_store.mjs --live` after GitHub refreshes.
 
-The dedicated Cloudflare Worker `koma` runs samsung/store.mjs. It reads only the public main-branch Samsung feed, signs on demand in five-minute time windows and serves the Apps2Samsung manifest and adjacent public key. No cron job or PC is needed. Normal releases need no Worker deployment. Preserve the SIGNING_KEY secret and PUBLIC_KEY binding when updating Worker code. The private key was generated in Cloudflare's execution environment and stored as a Worker secret. Losing it requires a new key and source approval. The public copy is in samsung/repository.pem. Protect write access to main, since published builds are trusted by the source.
+The dedicated Cloudflare Worker `koma` runs samsung/store.mjs. It reads the public main-branch Samsung feeds for Koma TV and [Matchday](https://github.com/trunten/matchday), signs on demand in five-minute time windows and serves the Apps2Samsung manifest and adjacent public key. No cron job or PC is needed. Normal releases need no Worker deployment. Preserve the SIGNING_KEY secret and PUBLIC_KEY binding when updating Worker code. The private key was generated in Cloudflare's execution environment and stored as a Worker secret. Losing it requires a new key and source approval. The public copy is in samsung/repository.pem. Protect write access to main, since published builds are trusted by the source.
 
 ## LG Homebrew Channel on a rooted TV
 

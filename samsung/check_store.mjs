@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash,createPublicKey,verify} from "node:crypto";
 import {execFileSync} from "node:child_process";
-import {manifest} from "./store.mjs";
+import {manifest,matchProvider} from "./store.mjs";
 const read=name=>readFileSync(new URL(name,import.meta.url));
 const digest=b=>createHash("sha256").update(b).digest("hex");
 const release=JSON.parse(read("latest.json"));
@@ -31,7 +31,14 @@ if(process.argv.includes("--live")){
     const doc=JSON.parse(payload);
     const age=Date.now()-Date.parse(doc.generatedAt);
     assert(age>=-3600000&&age<=604800000);
-    assert.deepEqual(doc,{...expected,generatedAt:doc.generatedAt});
+    const match=JSON.parse(get("https://raw.githubusercontent.com/trunten/matchday/main/samsung/latest.json"));
+    const second=matchProvider(match);
+    assert.deepEqual(doc,{...expected,providers:[expected.providers[0],second],generatedAt:doc.generatedAt});
+    if(name==="k.signed"){
+      const widget=get(second.releases[0].assets[0].browser_download_url);
+      assert.equal(widget.length,match.store.size);
+      assert.equal(digest(widget),match.store.sha256);
+    }
     const asset=doc.providers[0].releases[0].assets[0];
     if (name==="k.signed") assert(get(asset.browser_download_url).equals(pkg));
   }
