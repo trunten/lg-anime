@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
             return r.fulfill(json=metadata,headers={'Access-Control-Allow-Origin':'*'})
         if '127.0.0.1' not in r.request.url: return r.abort()
         req=r.request.post_data_json
-        result={'media':[{'title':{'english':'Test title'},'episodes':2,'id':5,'genres':['Drama']}],'pageInfo':{}} if req['action']=='list' else [{'url':'https://example.org/sample.m3u8'}]
+        result={'media':[{'title':{'english':'Test title'},'episodes':2,'id':5,'genres':['Drama']}],'pageInfo':{}} if req['action']=='list' else [{'url':'https://xanivsrc1.org/sample.m3u8'}]
         r.fulfill(json={'result':result},headers={'Access-Control-Allow-Origin':'*'})
     p.route('http**://**/*',route)
     p.goto((Path(folder)/'index.html').as_uri())

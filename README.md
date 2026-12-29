@@ -2,7 +2,21 @@
 
 Standalone TV clients for LG webOS 3.5 and Samsung Tizen 8+ adapted from [Koma](https://github.com/Braedennn/Koma-Stream). Unofficial, MIT licensed. No PC or companion service is needed while watching. The packaged JavaScript service handles metadata on the TV. A browser fallback is subject to CORS. Internet access is needed except for the local decoder check.
 
-## Playback controls · v0.3.0
+## Playback sources and remote settings
+
+Open Sources to enable or disable a provider, test a sample sub lookup (Cowboy Bebop episode 1, no playback), refresh the feed or switch to built-in settings. With multiple providers enabled, choose which to try first globally or by title. Down during playback skips to the next remaining provider if one exists. Switching stops the current player and uses the usual saved position when the next stream supports seeking. Back cancels a pending lookup.
+
+This build includes Xanime only. Multiple links can still share the same infrastructure. A full outage can prevent playback. AniList handles browsing separately. My list and the saved first Trending page can help during a catalogue outage. The app tries alternate links, then remaining lookup hosts and providers. Each lookup has a 25-second deadline. Errors return to the title when the queue runs out.
+
+The [settings feed](https://trunten.github.io/lg-anime/providers.json) is checked at startup and roughly every six hours while active. It sends no viewing history to Pages. The TV starts with the last valid saved feed or built-in settings. The current playback queue stays unchanged. For a settings-only change, edit providers.json on main, keep schema 1 and increment revision. To roll back, republish the old settings with a higher revision. Keep all installed IDs. Unknown IDs are ignored. Order providers by preference, set enabled to false to suspend one, list up to three approved lookup hosts per provider and put failed media hostnames in blockedMedia. Local opt-outs persist. Use built-in settings pauses feed checks and bypasses remote policy until re-enabled.
+
+Only bundled code runs. Xanime permits xanime.me and a single subdomain for lookup, and only its compiled media domains for results. New domains outside these rules, parser fixes and new adapters require new packages. Add an ES5 module in service/providers, register it in service/core.js and include its settings in the feed. Follow the existing adapter interface for host validation, media validation, referer, episode and caption handling. Keep exact ID checks. Run sh assets.sh before packaging. After building both packages run CHROME=/usr/bin/chromium python3 test_sources.py /path/to/extracted/usr/palm/applications/org.koma.uj with Playwright. The second provider in this test exists only in memory.
+
+### Other sources reviewed
+
+The [original service overview](https://github.com/Braedennn/Koma-Stream/blob/main/servers/README.md) describes local AniVault playback and AllAnime catalogue/audio counts. [AniVault routes](https://github.com/Braedennn/Koma-Stream/blob/main/servers/anivault-scraper/src/routes.ts) list AnimeHeaven, Anikoto and DesiDub. Integrating the whole service would add a local server and proxy dependency. The [extra adapters](https://github.com/Braedennn/Koma-Stream/blob/main/server/stream-providers.js) use Xanime for subs only because of unreliable dub labels and leave Anigato disabled pending permission. These TV builds retain the existing Xanime sub and dub choices. Other possibilities include [Jikan](https://github.com/jikan-me/jikan-rest) for catalogue metadata with MAL ID matching and [Jellyfin](https://jellyfin.org/) for a personal media library. None of the alternatives are enabled or verified for playback here.
+
+## Playback controls · v0.4.0
 
 On LG and Samsung use Up or Down to see elapsed, remaining and total time. Controls hide after five seconds during playback and stay visible while paused. Play hides them immediately.
 
@@ -12,7 +26,7 @@ On LG and Samsung use Up or Down to see elapsed, remaining and total time. Contr
 
 ## Samsung Tizen 8+ · standalone preview
 
-[Download Koma TV 0.3.0 for Samsung](https://raw.githubusercontent.com/trunten/lg-anime/main/samsung/Koma_TV_0.3.0.wgt). The standalone widget targets the 2024 QN90D. Hardware testing is pending. It does not require TizenBrew.
+[Download Koma TV 0.4.0 for Samsung](https://raw.githubusercontent.com/trunten/lg-anime/main/samsung/Koma_TV_0.4.0.wgt). The standalone widget targets the 2024 QN90D. Hardware testing is pending. It does not require TizenBrew.
 
 1. Save the WGT to your phone or computer on the same Wi-Fi as the TV.
 2. In Apps2Samsung TV-Store on the TV, go to Settings → Install your own app. Scan the QR code there or visit http://TV-IP:8077/upload using the TV's local address.

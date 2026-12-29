@@ -114,7 +114,7 @@ function serviceCall(p, cb) {
     clearTimeout(timer);
     var i = bridges.indexOf(bridge);
     if (i >= 0) bridges.splice(i, 1);
-    if (s === seq || p.action === "updates") cb(err, result);
+    if (s === seq || p.action==="updates" || p.action==="providers") cb(err, result);
   }
   timer = setTimeout(function () {
     end("Service timeout");
@@ -184,7 +184,7 @@ function reset(m) {
   note("");
   el("img", nav).src = "icon.png";
   el("strong", nav, "KOMA");
-  ["Trending", "Top rated", "Search", "My list", "Diagnostics"].forEach(
+  ["Trending", "Top rated", "Search", "My list", "Diagnostics", "Sources"].forEach(
     function (n, i) {
       btn(
         nav,
@@ -210,6 +210,7 @@ function count(m) {
 function home() {
   setTimeout(komaUpdates.notify, 0);
   reset("home");
+  if (tab === 5) return sources.screen();
   if (tab === 4) return diagnostics();
   if (tab === 2 && !q) {
     el("h1", body, "Search anime");
@@ -257,10 +258,11 @@ function home() {
   }
   note("Loading AniList…");
   rpc({ action: "list", page: page, q: q, top: tab === 1 }, function (err, d) {
+    if (!err && (!d || !d.pageInfo || !Array.isArray(d.media))) err = "Invalid catalogue";
     if (err) {
       record("AniList • " + err);
       var cached = tab === 0 && page === 1 && read("last", null);
-      if (cached) {
+      if (cached && cached.pageInfo && Array.isArray(cached.media)) {
         grid(cached);
         note("Saved catalogue • " + err);
         return;
@@ -276,6 +278,9 @@ function home() {
 function grid(d, idx) {
   setTimeout(komaUpdates.notify, 0);
   reset("grid");
+  d.media = d.media.filter(function (m) {
+    return m && m.id && m.title && (typeof m.title.english === "string" || typeof m.title.romaji === "string") && Array.isArray(m.genres);
+  });
   listing = d;
   var pager = el("div", body);
   pager.id = "page";
@@ -431,37 +436,38 @@ function detail(which) {
     save("auto", auto);
     detail("auto");
   });
-  mark(controls[which || 0]);
+  var choices = sources.choices();
+  if (choices.length > 1) {
+    choices.unshift("");
+    var at = Math.max(0,choices.indexOf(r.preferred));
+    controls.provider = btn(row,at ? browserCore.providers[choices[at]].name : "Source • Auto",function () {
+      update({preferred:choices[(at+1)%choices.length]});
+      detail("provider");
+    });
+  }
+  mark(controls[which] || controls[0]);
 }
 function requestEpisode(m, num, lang, cb) {
-  rpc(
-    {
-      action: "episode",
-      id: m.id,
-      mal: m.idMal,
-      q: m.title.romaji || m.title.english,
-      ep: num,
-      dub: lang
-    },
-    cb
-  );
+  sources.lookup(sources.plan(),m,num,lang,cb);
 }
-function watch(i) {
+var remaining = [];
+function watch(retry) {
   if (mode === "waiting") return;
+  if (!retry) remaining = sources.plan((library[selected.id] || {}).preferred);
   mode = "waiting";
   seq++;
   note("Finding " + (dub ? "dub" : "sub") + " • episode " + ep + "…");
-  requestEpisode(selected, ep, dub, function (err, d) {
+  sources.lookup(remaining, selected, ep, dub, function (err, d) {
     if (err) {
       record("Episode " + ep + " • " + err);
       detail();
-      note(err + " • Try " + (dub ? "Sub" : "Dub"));
+      note(err);
       return;
     }
     streams = d;
-    source = i;
-    record("Episode " + ep + " • " + d.length + " source(s)");
-    start(d[i], false);
+    source = 0;
+    record(browserCore.providers[d[0].provider].name + " • episode " + ep + " • " + d.length + " link(s)");
+    start(d[0], false);
   });
 }
 var preview = null, heldKey = 0, heldSince = 0, lastStep = 0, lastPress = 0;
@@ -587,8 +593,8 @@ function start(x, test) {
   message("Opening video…");
   if (!clip && !dub && !x.caption) record("No subtitle track supplied");
   if (x.caption && !dub)
-    rpc({ action: "captions", url: x.caption }, function (e, t) {
-      if (e) {
+    rpc({ action: "captions", provider:x.provider, url: x.caption }, function (e, t) {
+      if (e || typeof t !== "string") {
         record("Captions • " + e);
         message("Captions unavailable");
       } else parseVtt(t);
@@ -596,8 +602,10 @@ function start(x, test) {
   timeout = setTimeout(function () {
     failure("Start timeout");
   }, 30000);
-  video.src = x.url;
-  play();
+  try {
+    video.src = x.url;
+    if (playing) play();
+  } catch (e) {failure("Player unavailable");}
 }
 function play() {
   var token = seq,
@@ -636,8 +644,10 @@ function failure(reason) {
   if (!playing) return;
   record((clip ? "MP4" : "HLS") + " • " + reason);
   var another = !clip && source + 1 < streams.length;
+  var retry = !clip && remaining.length;
   stop(false);
   if (another) start(streams[++source], false);
+  else if (retry) watch(true);
   else note("Playback failed • " + reason + " • See Diagnostics");
 }
 video.onerror = function () {
@@ -724,7 +734,7 @@ function diagnostics() {
     seq++;
     record("Checking AniList…");
     rpc({ action: "list", q: "Cowboy Bebop" }, function (e, d) {
-      record("AniList • " + (e || d.media.length + " matches"));
+      record("AniList • " + (e || (d && Array.isArray(d.media) ? d.media.length + " matches" : "Invalid catalogue")));
       record("Checking episode lookup…");
       requestEpisode(
         { id: 1, title: { romaji: "Cowboy Bebop" } },
@@ -806,6 +816,14 @@ document.onkeydown = function (e) {
   if (playing) {
     e.preventDefault();
     if (k === 37 || k === 39 || k === 412 || k === 417) seekStep(k);
+    else if (k === 40 && !clip && preview === null && remaining.some(function (p) {return p.id !== streams[source].provider;})) {
+      if (!e.repeat) {
+        var current = streams[source].provider;
+        while (remaining.length && remaining[0].id === current) remaining.shift();
+        if (remaining.length) {stop(false);watch(true);}
+        else bar();
+      }
+    }
     else if (k === 413) stop(false);
     else if (k === 415) confirmSeek(true);
     else if (k === 19) { video.pause(); bar(); }
@@ -838,4 +856,5 @@ document.addEventListener("visibilitychange", function () {
 });
 home();
 komaUpdates.start();
+sources.init();
 window.komaStarted();

@@ -11,7 +11,9 @@ exclude:
   - AGENTS.md
   - notes.json
   - test_updates.py
+  - test_sources.py
   - test_legacy.js
 include:
+  - providers.json
   - apps.json
   - samsung/latest.json

@@ -10,6 +10,8 @@ with sync_playwright() as pw:
  var a=JSON.parse(request),d={media:Array.from({length:12},function(_,i){return {title:{english:'Series '+i,romaji:'Title'},id:i+1,episodes:4,genres:['Drama'],format:'TV',description:'Description'}}),pageInfo:{hasNextPage:true}};
  this.onservicecallback(JSON.stringify({result:a.action==='list'?d:[{url:'check.mp4'}]}))}}''')
  p.goto((Path('app/index.html').resolve()).as_uri())
+ # Allow only the packaged test clip in this isolated test.
+ p.evaluate("browserCore.providers.xanime.safe = url => url === 'check.mp4'")
  k=p.keyboard.press
  assert p.locator('.card').count()==12
  assert p.locator("#fullTitle").inner_text()=="Series 0"
@@ -33,7 +35,7 @@ with sync_playwright() as pw:
  assert p.evaluate('playing && video.currentTime>9') and not p.locator('#bar').is_visible()
  k('Escape')
  assert 'Resume' in p.locator('.sel').inner_text()
- p.get_by_text('+ My list').click();p.reload();p.get_by_text('My list',exact=True).click()
+ p.get_by_text('+ My list').click();p.reload();p.evaluate("browserCore.providers.xanime.safe = url => url === 'check.mp4'");p.get_by_text('My list' ,exact=True).click()
  assert p.locator('.card').count()==1
  p.get_by_text('Diagnostics').click();k('Enter')
  p.wait_for_function('video.currentTime>0.1',timeout=5000)

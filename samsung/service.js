@@ -28,13 +28,13 @@ var server = http.createServer(function (req, res) {
     res.end(JSON.stringify(err ? {problem:String(err.code || err.message || err).slice(0,100)} : {result:result}));
   }
   function fail(e) { finish(e); }
-  function get(host, path, body, callback, raw) {
+  function get(host, path, body, callback, raw, referer) {
     if (sent) return;
     var headers = {"Accept":raw ? "text/vtt" : "application/json", "Accept-Encoding":"identity", "User-Agent":"KomaTV/0.2"};
     if (body) {
       headers["Content-Type"] = "application/json";
       headers["Content-Length"] = Buffer.byteLength(body);
-    } else if (host !== "trunten.github.io") headers.Referer = "https://xanime.me/";
+    } else if (referer) headers.Referer = referer;
     var out = https.request({hostname:host,servername:host,path:path,headers:headers,
       ca:roots, rejectUnauthorized:true,method:body?"POST":"GET"}, function (r) {
       if (r.statusCode !== 200) { r.resume(); fail(Error(host+" HTTP "+r.statusCode)); return; }
@@ -58,7 +58,7 @@ var server = http.createServer(function (req, res) {
     try {
       if (input.length >= 4096) throw Error("Invalid request");
       var p = JSON.parse(input);
-      if (["list","episode","captions","updates"].indexOf(p.action) === -1) throw Error("Unknown request");
+      if (["list","episode","captions","updates","providers"].indexOf(p.action) === -1) throw Error("Unknown request");
       if (p.action === "updates") return get("trunten.github.io","/lg-anime/samsung/latest.json",null,function (r) {finish(null,r);});
       core.run(p,get,function (result) {finish(null,result);});
     } catch(e) { fail(e); }

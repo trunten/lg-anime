@@ -17,7 +17,7 @@ svc.register("lookup", function (msg) {
       problem: String(e.code || e.message || e).slice(0, 120)
     });
   }
-  function get(host, path, body, next, raw) {
+  function get(host, path, body, next, raw, referer) {
     if (sent) return;
     var h = {
       "User-Agent": "KomaTV/0.2",
@@ -27,7 +27,7 @@ svc.register("lookup", function (msg) {
     if (body) {
       h["Content-Type"] = "application/json";
       h["Content-Length"] = Buffer.byteLength(body);
-    } else if (host !== "trunten.github.io") h.Referer = "https://xanime.me/";
+    } else if (referer) h.Referer = referer;
     var req = https.request(
       {
         hostname: host,
