@@ -28,9 +28,10 @@ var server = http.createServer(function (req, res) {
     res.end(JSON.stringify(err ? {problem:String(err.code || err.message || err).slice(0,100)} : {result:result}));
   }
   function fail(e) { finish(e); }
-  function get(host, path, body, callback, raw, referer) {
+  function get(host, path, body, callback, raw, referer, auth) {
     if (sent) return;
-    var headers = {"Accept":raw ? "text/vtt" : "application/json", "Accept-Encoding":"identity", "User-Agent":"KomaTV/0.2"};
+    var headers = {"Accept":raw ? "text/vtt" : "application/json", "Accept-Encoding":"identity", "User-Agent":"KomaTV/0.5"};
+    if (auth && host === "graphql.anilist.co") headers.Authorization = "Bearer " + auth;
     if (body) {
       headers["Content-Type"] = "application/json";
       headers["Content-Length"] = Buffer.byteLength(body);
@@ -53,12 +54,12 @@ var server = http.createServer(function (req, res) {
     out.setTimeout(10000,function () { fail(Error(host+" timeout")); out.abort(); });
     out.end(body || "");
   }
-  req.on("data",function (c) { if (input.length < 4096) input += c; });
+  req.on("data",function (c) { if (input.length < 16384) input += c; });
   req.on("end",function () {
     try {
-      if (input.length >= 4096) throw Error("Invalid request");
+      if (input.length >= 16384) throw Error("Invalid request");
       var p = JSON.parse(input);
-      if (["list","episode","captions","updates","providers"].indexOf(p.action) === -1) throw Error("Unknown request");
+      if (["list","episode","captions","updates","providers","account","pair"].indexOf(p.action) === -1) throw Error("Unknown request");
       if (p.action === "updates") return get("trunten.github.io","/lg-anime/samsung/latest.json",null,function (r) {finish(null,r);});
       core.run(p,get,function (result) {finish(null,result);});
     } catch(e) { fail(e); }

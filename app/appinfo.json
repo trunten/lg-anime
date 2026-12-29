@@ -1,6 +1,6 @@
 {
   "id": "org.koma.uj",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "vendor": "Community port",
   "type": "web",
   "main": "index.html",

@@ -175,7 +175,7 @@ var sources = (function () {
     el("p",body,"Koma tries each available link in order. Your choices stay on this TV.");
     el("p",body,ids.length === 1 ? "One provider installed. Browsing and My list work independently." :
       "Choose a preferred source on a title or press Down during playback to try the next source.");
-    mark(items[6]);
+    mark(items[7]);
   }
   return {init:init,screen:screen,plan:plan,lookup:lookup,valid:valid,
     choices:function () {return order().filter(enabled).map(function (p) {return p.id;});}};

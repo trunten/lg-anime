@@ -114,7 +114,7 @@ function serviceCall(p, cb) {
     clearTimeout(timer);
     var i = bridges.indexOf(bridge);
     if (i >= 0) bridges.splice(i, 1);
-    if (s === seq || p.action==="updates" || p.action==="providers") cb(err, result);
+    if (s === seq || p.action==="updates" || p.action==="providers" || p.action==="account" || p.action==="pair") cb(err, result);
   }
   timer = setTimeout(function () {
     end("Service timeout");
@@ -175,6 +175,7 @@ function btn(where, t, fn, cls) {
   return control(el("button", where, t, cls), fn);
 }
 function reset(m) {
+  account.cancel();
   seq++;
   mode = m;
   items = [];
@@ -184,7 +185,7 @@ function reset(m) {
   note("");
   el("img", nav).src = "icon.png";
   el("strong", nav, "KOMA");
-  ["Trending", "Top rated", "Search", "My list", "Diagnostics", "Sources"].forEach(
+  ["Trending", "Top rated", "Search", "My list", "Diagnostics", "Sources", "AniList"].forEach(
     function (n, i) {
       btn(
         nav,
@@ -210,6 +211,7 @@ function count(m) {
 function home() {
   setTimeout(komaUpdates.notify, 0);
   reset("home");
+  if (tab === 6) return account.screen();
   if (tab === 5) return sources.screen();
   if (tab === 4) return diagnostics();
   if (tab === 2 && !q) {
@@ -238,12 +240,13 @@ function home() {
     return;
   }
   if (tab === 3) {
+    account.enter();
     var a = Object.keys(library)
       .map(function (k) {
         return library[k];
       })
       .filter(function (r) {
-        return r.saved || r.pos || r.done;
+        return account.visible(r);
       })
       .sort(function (a, b) {
         return b.time - a.time;
@@ -284,6 +287,7 @@ function grid(d, idx) {
   listing = d;
   var pager = el("div", body);
   pager.id = "page";
+  if (tab === 3) account.filters(pager);
   if (page > 1)
     btn(pager, "‹ Previous", function () {
       page--;
@@ -310,7 +314,7 @@ function grid(d, idx) {
         "",
         function () {
           selected = m;
-          ep = r.ep || 1;
+          ep = account.next(m);
           detail();
         },
         "card"
@@ -320,16 +324,17 @@ function grid(d, idx) {
     el(
       "span",
       pic,
-      r.pos
+      account.badge(r) || (r.pos
         ? "Resume E" + r.ep
         : r.done
           ? "Watched E" + r.ep
           : (m.format || "Anime") +
             "  •  " +
-            (m.averageScore ? m.averageScore + "%" : "New"),
+            (m.averageScore ? m.averageScore + "%" : "New")),
       "badge"
     );
     b.komaTitle = title(m);
+    b.komaId=m.id;
     b.komaInfo = [m.format, m.seasonYear].filter(Boolean).map(function (v) {
       return "   •   " + v;
     }).join("");
@@ -339,10 +344,11 @@ function grid(d, idx) {
     if (caption.scrollHeight > caption.clientHeight) caption.style.fontSize = "20px";
     if (i === (idx || 0)) mark(b);
   });
+  if (!d.media.length && tab === 3 && account.active()) mark(items[7]);
   if (!d.media.length)
     note(
       tab === 3
-        ? "Save a title or start watching to add it here."
+        ? (account.active() ? "No titles here yet • check the status filter or sync in AniList." : "Save a title or start watching to add it here.")
         : "No results found."
     );
 }
@@ -367,7 +373,7 @@ function update(fields) {
   });
   r.time = Date.now();
   library[selected.id] = r;
-  save("library", library);
+  account.persist();
 }
 function detail(which) {
   reset("detail");
@@ -428,6 +434,7 @@ function detail(which) {
     detail("lang");
   });
   controls.list = btn(row, r.saved ? "✓ Saved" : "+ My list", function () {
+    if (account.active()) return account.edit();
     update({ saved: !r.saved });
     detail("list");
   });
@@ -436,6 +443,7 @@ function detail(which) {
     save("auto", auto);
     detail("auto");
   });
+  account.summary(a,r);
   var choices = sources.choices();
   if (choices.length > 1) {
     choices.unshift("");
@@ -694,6 +702,7 @@ video.ontimeupdate = function () {
 };
 video.onended = function () {
   var next = !clip && auto && ep < count(selected);
+  if (playing && !clip) account.finished();
   stop(true);
   if (next) {
     ep++;
@@ -754,6 +763,9 @@ function diagnostics() {
   el("div", body, log.join("\n"), "").id = "test";
 }
 function back() {
+  if (mode === "filters") return home();
+  if (mode === "accountEdit") return detail("list");
+  if (mode === "pair" || mode === "accountPrompt") return home();
   if (playing && preview !== null) {
     hideBar();
     if (video.paused) bar();
@@ -854,6 +866,7 @@ document.addEventListener("visibilitychange", function () {
     progress(false);
   }
 });
+account.init();
 home();
 komaUpdates.start();
 sources.init();

@@ -17,13 +17,14 @@ svc.register("lookup", function (msg) {
       problem: String(e.code || e.message || e).slice(0, 120)
     });
   }
-  function get(host, path, body, next, raw, referer) {
+  function get(host, path, body, next, raw, referer, auth) {
     if (sent) return;
     var h = {
-      "User-Agent": "KomaTV/0.2",
+      "User-Agent": "KomaTV/0.5",
       Accept: raw ? "text/vtt" : "application/json",
       "Accept-Encoding": "identity"
     };
+    if (auth && host === "graphql.anilist.co") h.Authorization = "Bearer " + auth;
     if (body) {
       h["Content-Type"] = "application/json";
       h["Content-Length"] = Buffer.byteLength(body);

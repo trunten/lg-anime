@@ -1,9 +1,9 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "notes": [
-    "Manage playback providers and test episode lookups in Sources.",
-    "Receive provider settings from GitHub Pages with saved and built-in defaults.",
-    "Try alternate links and enabled providers automatically when playback fails."
+    "Pair your AniList account by QR from the AniList tab.",
+    "Sync My list, ratings and finished episodes across devices.",
+    "Choose whether to import local titles. Sign out to return to your local list."
   ],
-  "file": "Koma_TV_0.4.0.wgt"
+  "file": "Koma_TV_0.5.0.wgt"
 }

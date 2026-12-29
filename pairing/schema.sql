@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS pairs (slot TEXT PRIMARY KEY, reader TEXT NOT NULL, expires INTEGER NOT NULL, payload TEXT);
+CREATE INDEX IF NOT EXISTS expiry ON pairs(expires);

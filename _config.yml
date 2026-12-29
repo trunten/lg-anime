@@ -12,6 +12,8 @@ exclude:
   - notes.json
   - test_updates.py
   - test_sources.py
+  - test_sync.py
+  - pairing/
   - test_legacy.js
 include:
   - providers.json

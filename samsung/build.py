@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as folder:
     (out/'service').mkdir()
     for name in ['config.xml','runtime.js']:
         shutil.copy(here/name,out/name)
-    for name in ['Koma-LICENSE.txt','check.mp4','browser.js','sources.js','startup.js']:
+    for name in ['Koma-LICENSE.txt','check.mp4','browser.js','sources.js','startup.js','account.js','qrcode.js','nacl.min.js']:
         shutil.copy(app/name,out/name)
     subprocess.run(['convert',str(app/'large.png'),'-resize','117x117','-depth','8',str(out/'icon.png')],check=True)
     shutil.copy(here/'service.js',out/'service/index.js')
@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory() as folder:
     tv=(app/'tv.js').read_text()
     tv=section(tv,'function serviceCall(', 'function fitTitle(', '''function serviceCall(p, cb) {
   var token = seq;
-  samsung.call(p, function(err,d){if (token===seq || p.action==="updates" || p.action==="providers") cb(err,d);});
+  samsung.call(p, function(err,d){if (token===seq || p.action==="updates" || p.action==="providers" || p.action==="account" || p.action==="pair") cb(err,d);});
 }
 ''')
     tv=tv.replace('video = $("v")','video = samsung.player($("v"))')

@@ -23,7 +23,7 @@ var ctx = {
     this.call = function (url, payload) {requests.push(JSON.parse(payload));};
   }
 };
-ctx.window = ctx;
+ctx.self = ctx.window = ctx;
 "startup retryStart startReason startTitle body nav v note".split(" ").forEach(function (id) {
   nodes[id] = element("div"); nodes[id].parentNode = element("body");
 });

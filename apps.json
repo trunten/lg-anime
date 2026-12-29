@@ -3,26 +3,26 @@
     {
       "id": "org.koma.uj",
       "title": "Koma TV",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "iconUri": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/icon.png",
       "shortDescription": "Experimental standalone anime client for LG webOS 3.5. Includes local playback and connectivity tests. Live playback is unverified.",
       "manifest": {
         "id": "org.koma.uj",
         "title": "Koma TV",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "iconUri": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/icon.png",
         "type": "web",
         "rootRequired": false,
         "appDescription": "Experimental standalone anime client for LG webOS 3.5. Includes local playback and connectivity tests. Live playback is unverified.",
         "sourceUrl": "https://github.com/trunten/lg-anime",
-        "ipkUrl": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/org.koma.uj_0.4.0_all.ipk",
+        "ipkUrl": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/org.koma.uj_0.5.0_all.ipk",
         "ipkHash": {
-          "sha256": "a8c55bc279f2b631753f8a39ef5f2f7a86cc7db95885c2f09b9b4be73b58091a"
+          "sha256": "3f718a431b84e5fb2b9910467d9494f362991c6da7430579c6a22d7a6e8e72a0"
         },
         "releaseNotes": [
-          "Manage playback providers and test episode lookups in Sources.",
-          "Receive provider settings from GitHub Pages with saved and built-in defaults.",
-          "Try alternate links and enabled providers automatically when playback fails."
+          "Pair your AniList account by QR from the AniList tab.",
+          "Sync My list, ratings and finished episodes across devices.",
+          "Choose whether to import local titles. Sign out to return to your local list."
         ]
       }
     }
