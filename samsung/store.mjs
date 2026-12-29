@@ -46,7 +46,7 @@ export default {
     if (req.method==="OPTIONS")return new Response(null,{headers});
     if (!["GET","HEAD"].includes(req.method))return new Response(null,{status:405});
     if(path==="/repository.pem")return new Response(env.PUBLIC_KEY,{headers:{...headers,"content-type":"text/plain"}});
-    if(path!=="/repository.json"&&path!=="/repository.json.signed")return new Response(null,{status:404});
+    if(path!=="/repository.json"&&path!=="/repository.json.signed"&&path!=="/k.signed")return new Response(null,{status:404});
     try {
       const data=JSON.stringify(await release(),null,2)+"\n";
       if (path==="/repository.json")return new Response(data,{headers:{...headers,"content-type":"application/json"}});

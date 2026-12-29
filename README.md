@@ -47,8 +47,10 @@ On LG and Samsung use Up or Down to see elapsed, remaining and total time. Contr
 Add this signed source once in Apps2Samsung on your phone or computer.
 
 ```text
-https://koma.trunten-atp.workers.dev/repository.json.signed
+https://koma.trunten-atp.workers.dev/k.signed
 ```
+
+The original `/repository.json.signed` URL remains valid. Both paths serve the same signed catalogue directly using the same key. Add only one.
 
 1. Open **Your sources** and add the URL above. Check **Koma TV** by **trunten** and compare the full key fingerprint below.
 2. Select your TV and use **Send sources to TV** under TV-Store or Toolbox. Confirm **Add source** on the TV after checking the fingerprint again.

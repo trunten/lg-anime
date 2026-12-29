@@ -21,17 +21,19 @@ if(process.argv.includes("--live")){
   const base="https://koma.trunten-atp.workers.dev/";
   const get=url=>execFileSync("curl",["--fail","--silent","--show-error","--retry","2","--max-time","30",url],{maxBuffer:32*1024*1024});
   assert(get(base+"repository.pem").equals(read("repository.pem")));
-  const envelope=get(base+"repository.json.signed");
-  const i=envelope.indexOf(10);
-  assert(i>0&&i<4096);
-  const signature=Buffer.from(envelope.subarray(0,i).toString(),"base64");
-  const payload=envelope.subarray(i+1);
-  assert(verify("RSA-SHA256",payload,pub,signature));
-  const doc=JSON.parse(payload);
-  const age=Date.now()-Date.parse(doc.generatedAt);
-  assert(age>=-3600000&&age<=604800000);
-  assert.deepEqual(doc,{...expected,generatedAt:doc.generatedAt});
-  const asset=doc.providers[0].releases[0].assets[0];
-  assert(get(asset.browser_download_url).equals(pkg));
+  for (const name of ["repository.json.signed","k.signed"]) {
+    const envelope=get(base+name);
+    const i=envelope.indexOf(10);
+    assert(i>0&&i<4096);
+    const signature=Buffer.from(envelope.subarray(0,i).toString(),"base64");
+    const payload=envelope.subarray(i+1);
+    assert(verify("RSA-SHA256",payload,pub,signature));
+    const doc=JSON.parse(payload);
+    const age=Date.now()-Date.parse(doc.generatedAt);
+    assert(age>=-3600000&&age<=604800000);
+    assert.deepEqual(doc,{...expected,generatedAt:doc.generatedAt});
+    const asset=doc.providers[0].releases[0].assets[0];
+    if (name==="k.signed") assert(get(asset.browser_download_url).equals(pkg));
+  }
   console.log("Signed TV-Store repository and public widget verified");
 }
