@@ -1,9 +1,9 @@
 {
-  "version": "0.2.1",
+  "version": "0.3.0",
   "notes": [
-    "Titles now wrap across two lines on every card.",
-    "Highlight a card to see its full title, format and year above the grid.",
-    "Long titles also resize on the episode screen."
+    "See elapsed, total and remaining time. Play hides the controls immediately.",
+    "Preview a jump with Left or Right. Hold to move faster.",
+    "OK confirms the time, Back cancels and Play jumps and resumes."
   ],
-  "file": "Koma_TV_0.2.1.wgt"
+  "file": "Koma_TV_0.3.0.wgt"
 }

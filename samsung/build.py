@@ -34,7 +34,9 @@ with tempfile.TemporaryDirectory() as folder:
       #bar,#caption {z-index:3}
       #test {font-size:25px}
     </style>""").replace('<video id="v"', '<object id="av" type="application/avplayer"></object><video id="v"')
-    html=html.replace('<script src="browser.js">','<script src="$WEBAPIS/webapis/webapis.js"></script><script src="runtime.js"></script><script src="browser.js">')
+    # Samsung APIs are optional. Load before the startup guard so HTML playback remains usable.
+    html=html.replace('<script src="startup.js">','<script src="$WEBAPIS/webapis/webapis.js"></script><script src="startup.js">')
+    html=html.replace('<script src="browser.js">','<script src="runtime.js"></script><script src="browser.js">')
     (out/'index.html').write_text(html)
     (out/'release.js').write_text('var komaRelease='+json.dumps(release)+';')
 
@@ -50,7 +52,7 @@ with tempfile.TemporaryDirectory() as folder:
     tv=tv.replace('navigator.userAgent.slice(0, 115)','samsung.details()')
     tv=section(tv,'    "Native HLS   "', '      "    •    Storage', '    samsung.status() +\n')
     tv=section(tv,'  if (window.webOS &&','function move(k)', '  samsung.exit();\n}\n')
-    tv=section(tv,'  record(\n    (clip ? "MP4"', '  bar();', '''  record((clip?"MP4":"HLS") + (video.videoWidth ? " • HTML "+video.videoWidth+" × "+video.videoHeight : " • AVPlay started"));
+    tv=section(tv,'  record(\n    (clip ? "MP4"', '  hideBar();', '''  record((clip?"MP4":"HLS") + (video.videoWidth ? " • HTML "+video.videoWidth+" × "+video.videoHeight : " • AVPlay started"));
 ''')
     (out/'tv.js').write_text(tv)
 

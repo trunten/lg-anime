@@ -1,7 +1,8 @@
 {
-  "version": "0.2.2",
+  "version": "0.3.0",
   "notes": [
-    "Fixes a blank screen at launch on older LG webOS TVs.",
-    "If the menu cannot start, Koma shows the error and a retry button."
+    "See elapsed, total and remaining time. Play hides the controls immediately.",
+    "Preview a jump with Left or Right. Hold to move faster.",
+    "OK confirms the time, Back cancels and Play jumps and resumes."
   ]
 }

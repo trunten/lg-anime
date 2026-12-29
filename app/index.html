@@ -192,13 +192,32 @@
         height: 100%;
       }
       #bar {
+        display: none;
         position: absolute;
         bottom: 0;
         width: 100%;
-        padding: 60px 75px;
-        background: linear-gradient(transparent, rgba(0, 0, 0, 0.96));
+        padding: 98px 88px 50px;
+        background: linear-gradient(transparent,rgba(6,7,17,.84) 34%,rgba(6,7,17,.98));
+        color: white;
         text-shadow: 0 2px 4px black;
+        pointer-events: none;
       }
+      #playerState, #playerEpisode {font-size:22px; letter-spacing:2px; font-weight:bold}
+      #playerState {color:#94f3da}
+      #playerEpisode {margin-left:22px;color:#d1baff}
+      #playerTitle {font-size:36px; font-weight:bold; margin:8px 0 0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+      #remaining {float:right; color:#e9e6f4; font-size:26px}
+      #timeline {position:relative; margin:63px 0 22px; height:10px; background:rgba(255,255,255,.33); border-radius:8px}
+      #played {height:100%; border-radius:8px; background:#c8adff}
+      #positionDot, #seekMarker, #seekTime {position:absolute;display:block}
+      #positionDot {width:20px; height:20px; top:-5px; margin-left:-10px; border-radius:50%; background:#eadfff}
+      #seekMarker {width:6px; height:30px; margin-left:-3px; top:-10px; background:#85f5d7; box-shadow:0 0 5px #18132c}
+      #seekTime {width:146px; text-align:center; top:-52px; margin-left:-73px; padding:5px 0; background:#85f5d7; color:#101625; font-size:25px; border-radius:8px; font-weight:bold; text-shadow:none}
+      #elapsed,#duration {font-size:27px; font-weight:bold}
+      #duration {float:right}
+      #playerHint {position:absolute;left:20%;width:60%;text-align:center;white-space:pre;color:#e1dfea;font-size:24px}
+      #screen.controlsOpen #caption {bottom:365px}
+      #playerMessage {position:absolute;z-index:5;top:65px;left:86px;padding:15px 22px;background:#16152c;color:white;border-radius:10px;display:none}
       #caption {
         position: absolute;
         bottom: 18%;
@@ -243,7 +262,16 @@
     <div id="screen">
       <video id="v"></video>
       <div id="caption"></div>
-      <div id="bar"></div>
+      <div id="playerMessage"></div>
+      <div id="bar">
+        <span id="remaining"></span><span id="playerState"></span><span id="playerEpisode"></span>
+        <div id="playerTitle"></div>
+        <div id="timeline">
+          <div id="played"></div><span id="positionDot"></span>
+          <span id="seekMarker"></span><span id="seekTime"></span>
+        </div>
+        <span id="duration"></span><span id="playerHint"></span><span id="elapsed"></span>
+      </div>
     </div>
     <div id="startup" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:20;background:#10111c;padding:185px 112px">
       <strong>KOMA TV</strong>

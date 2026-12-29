@@ -3,25 +3,26 @@
     {
       "id": "org.koma.uj",
       "title": "Koma TV",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "iconUri": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/icon.png",
       "shortDescription": "Experimental standalone anime client for LG webOS 3.5. Includes local playback and connectivity tests. Live playback is unverified.",
       "manifest": {
         "id": "org.koma.uj",
         "title": "Koma TV",
-        "version": "0.2.2",
+        "version": "0.3.0",
         "iconUri": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/icon.png",
         "type": "web",
         "rootRequired": false,
         "appDescription": "Experimental standalone anime client for LG webOS 3.5. Includes local playback and connectivity tests. Live playback is unverified.",
         "sourceUrl": "https://github.com/trunten/lg-anime",
-        "ipkUrl": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/org.koma.uj_0.2.2_all.ipk",
+        "ipkUrl": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/org.koma.uj_0.3.0_all.ipk",
         "ipkHash": {
-          "sha256": "dbd6240f8d47aa1ba3caf0b5b195000d8b406db3f1046a907024b7d1a95ebe08"
+          "sha256": "c4e9abd3a3a6317d4920aa266df7856e0405abf6d050038cda67686b5b04e124"
         },
         "releaseNotes": [
-          "Fixes a blank screen at launch on older LG webOS TVs.",
-          "If the menu cannot start, Koma shows the error and a retry button."
+          "See elapsed, total and remaining time. Play hides the controls immediately.",
+          "Preview a jump with Left or Right. Hold to move faster.",
+          "OK confirms the time, Back cancels and Play jumps and resumes."
         ]
       }
     }

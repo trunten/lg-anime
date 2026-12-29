@@ -2,9 +2,17 @@
 
 Standalone TV clients for LG webOS 3.5 and Samsung Tizen 8+ adapted from [Koma](https://github.com/Braedennn/Koma-Stream). Unofficial, MIT licensed. No PC or companion service is needed while watching. The packaged JavaScript service handles metadata on the TV. A browser fallback is subject to CORS. Internet access is needed except for the local decoder check.
 
+## Playback controls · v0.3.0
+
+On LG and Samsung use Up or Down to see elapsed, remaining and total time. Controls hide after five seconds during playback and stay visible while paused. Play hides them immediately.
+
+- Left and Right preview a time without moving playback. Each tap steps ten seconds. Hold to accelerate if the remote sends repeated key presses.
+- OK jumps to the marker and preserves the play or pause state. Play jumps and resumes. Back cancels the preview. During playback, five seconds of inactivity also cancels a preview.
+- Without a preview, OK toggles playback and Back exits. Try these controls in Diagnostics → Play local test.
+
 ## Samsung Tizen 8+ · standalone preview
 
-[Download Koma TV 0.2.1 for Samsung](https://raw.githubusercontent.com/trunten/lg-anime/main/samsung/Koma_TV_0.2.1.wgt). The standalone widget targets the 2024 QN90D. Hardware testing is pending. It does not require TizenBrew.
+[Download Koma TV 0.3.0 for Samsung](https://raw.githubusercontent.com/trunten/lg-anime/main/samsung/Koma_TV_0.3.0.wgt). The standalone widget targets the 2024 QN90D. Hardware testing is pending. It does not require TizenBrew.
 
 1. Save the WGT to your phone or computer on the same Wi-Fi as the TV.
 2. In Apps2Samsung TV-Store on the TV, go to Settings → Install your own app. Scan the QR code there or visit http://TV-IP:8077/upload using the TV's local address.
@@ -78,6 +86,6 @@ Optional checks after generating assets. The browser check needs Python Playwrig
 
 ## LG 0.2.2 startup fix
 
-If v0.2.1 opens with only the footer visible, use Homebrew Channel → Koma TV → Update. Close and relaunch Koma. The LG 0.2.2 build removes a strict-mode declaration that older JavaScript engines could not parse. Samsung remains on 0.2.1.
+If v0.2.1 opens with only the footer visible, use Homebrew Channel → Koma TV → Update. Close and relaunch Koma. The LG 0.2.2 build removes a strict-mode declaration that older JavaScript engines could not parse. That fix is included in subsequent LG releases.
 
 Before publishing LG builds, extract the IPK with dpkg-deb -x and run test_legacy.js with the extraction directory as its argument in an isolated offline V8 3.28 test environment (Node 0.12.18). This checks the packaged JavaScript, menu creation and search without making network requests. Run the browser smoke tests as well.

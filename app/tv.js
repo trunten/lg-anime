@@ -464,27 +464,101 @@ function watch(i) {
     start(d[i], false);
   });
 }
+var preview = null, heldKey = 0, heldSince = 0, lastStep = 0, lastPress = 0;
+var overlayOpen = false, toastTimer, started = false;
 function clock(t) {
-  return Math.floor(t / 60) + ":" + ("0" + Math.floor(t % 60)).slice(-2);
+  t = Math.max(0, Math.floor(t));
+  var h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60;
+  return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + ("0" + t % 60).slice(-2);
 }
-function bar(msg) {
+function lengthSeconds() {
+  var d = video.duration;
+  return isFinite(d) && d > 0 ? d : 0;
+}
+function message(text) {
+  clearTimeout(toastTimer);
+  $("playerMessage").textContent = text;
+  $("playerMessage").style.display = text ? "block" : "none";
+  if (text) toastTimer = setTimeout(function () { message(""); }, 3000);
+}
+function hideBar() {
   clearTimeout(barTimer);
-  $("bar").style.display = "block";
-  $("bar").textContent =
-    msg ||
-    (clip ? "Decoder check" : title(selected) + "   E" + ep) +
-      "    •    " +
-      clock(video.currentTime) +
-      " / " +
-      clock(video.duration || 0) +
-      "    •    OK " +
-      (video.paused ? "play" : "pause") +
-      "    ← 10s →    Back to exit";
-  if (!video.paused)
-    barTimer = setTimeout(function () {
-      $("bar").style.display = "none";
-    }, 4200);
+  overlayOpen = false;
+  heldKey = 0;
+  preview = null;
+  $("bar").style.display = "none";
+  $("screen").classList.remove("controlsOpen");
 }
+function drawBar() {
+  if (!overlayOpen || !playing) return;
+  var d = lengthSeconds(), now = Math.max(0, video.currentTime || 0);
+  if (!d) preview = null;
+  if (preview !== null) preview = Math.min(preview, Math.max(0,d - 1));
+  var seeking = preview !== null;
+  var pct = d ? Math.min(100, now * 100 / d) : 0;
+  $("played").style.width = pct + "%";
+  $("positionDot").style.left = pct + "%";
+  $("elapsed").textContent = clock(now);
+  $("duration").textContent = d ? clock(d) : "--:--";
+  $("remaining").textContent = d ? clock(Math.ceil(d - now)) + " left" : "";
+  $("playerState").textContent = seeking ? "SEEK" : video.paused ? "PAUSED" : "PLAYING";
+  $("seekMarker").style.display = $("seekTime").style.display = seeking ? "block" : "none";
+  if (seeking) {
+    var target = preview * 100 / d;
+    $("seekMarker").style.left = target + "%";
+    $("seekTime").style.left = Math.max(5, Math.min(95, target)) + "%";
+    $("seekTime").textContent = clock(preview);
+  }
+  $("playerHint").textContent = seeking ?
+    "←  →   Adjust       OK   Jump       Back   Cancel" :
+    (video.paused ? "OK   Play" : "OK   Pause") +
+    (d ? "       ←  →   Preview seek" : "") + "       Back   Exit";
+}
+function bar() {
+  if (!playing) return;
+  clearTimeout(barTimer);
+  overlayOpen = true;
+  $("screen").classList.add("controlsOpen");
+  $("bar").style.display = "block";
+  $("playerTitle").textContent = clip ? "Decoder check" : title(selected);
+  $("playerEpisode").textContent = clip ? "" : "EPISODE " + ep;
+  drawBar();
+  if (!video.paused) barTimer = setTimeout(hideBar, 5000);
+}
+function seekStep(k) {
+  var d = lengthSeconds(), time = Date.now();
+  if (!d || !started) { bar(); return; }
+  if (heldKey !== k || time - lastPress > 700) {
+    heldSince = time;
+    lastStep = 0;
+  }
+  heldKey = k;
+  lastPress = time;
+  if (lastStep && time - lastStep < 155) return;
+  lastStep = time;
+  var held = time - heldSince;
+  var delta = held >= 3000 ? 120 : held >= 1500 ? 60 : held >= 750 ? 30 : 10;
+  var from = preview === null ? Math.floor(video.currentTime || 0) : preview;
+  preview = Math.max(0, Math.min(Math.max(0, Math.floor(d)-1),
+    from + ((k === 37 || k === 412) ? -delta : delta)));
+  bar();
+}
+function confirmSeek(resume) {
+  var dest = preview;
+  hideBar();
+  if (dest !== null) {
+    try {
+      video.currentTime = dest;
+      $("caption").textContent = "";
+    } catch (e) {
+      message("Could not seek to " + clock(dest));
+      record("Seek • " + (e.name || "Unavailable"));
+    }
+  }
+  if (resume && video.paused) play();
+  else if (!resume && video.paused) bar();
+}
+document.onkeyup = function(e) { if (e.keyCode === heldKey) heldKey = 0; };
 function parseVtt(t) {
   function seconds(s) {
     return s.split(":").reduce(function (v, n) {
@@ -508,13 +582,15 @@ function start(x, test) {
   cues = [];
   lastSave = 0;
   $("screen").style.display = "block";
-  bar("Opening video…");
+  started = false;
+  hideBar();
+  message("Opening video…");
   if (!clip && !dub && !x.caption) record("No subtitle track supplied");
   if (x.caption && !dub)
     rpc({ action: "captions", url: x.caption }, function (e, t) {
       if (e) {
         record("Captions • " + e);
-        bar("Captions unavailable");
+        message("Captions unavailable");
       } else parseVtt(t);
     });
   timeout = setTimeout(function () {
@@ -543,7 +619,9 @@ function stop(done) {
   if (!playing) return;
   seq++;
   clearTimeout(timeout);
-  clearTimeout(barTimer);
+  hideBar();
+  message("");
+  started = false;
   progress(done);
   playing = false;
   video.pause();
@@ -574,7 +652,11 @@ video.onloadedmetadata = function () {
     } catch (e) {}
 };
 video.onplaying = function () {
+  if (!playing) return;
   clearTimeout(timeout);
+  if (started) return;
+  started = true;
+  message("");
   record(
     (clip ? "MP4" : "HLS") +
       " • playing " +
@@ -582,10 +664,11 @@ video.onplaying = function () {
       " × " +
       video.videoHeight
   );
-  bar();
+  hideBar();
 };
 video.ontimeupdate = function () {
   if (!playing) return;
+  drawBar();
   var t = video.currentTime,
     line = "";
   if (!clip && Math.abs(t - lastSave) > 10) {
@@ -609,9 +692,9 @@ video.onended = function () {
   }
 };
 function toggle() {
-  if (video.paused) play();
-  else video.pause();
-  bar();
+  if (preview !== null) return confirmSeek(false);
+  if (video.paused) { hideBar(); play(); }
+  else { video.pause(); bar(); }
 }
 video.onclick = toggle;
 function diagnostics() {
@@ -661,6 +744,11 @@ function diagnostics() {
   el("div", body, log.join("\n"), "").id = "test";
 }
 function back() {
+  if (playing && preview !== null) {
+    hideBar();
+    if (video.paused) bar();
+    return;
+  }
   if (playing) return stop(false);
   if (mode === "waiting") return detail();
   if (mode === "detail")
@@ -717,23 +805,16 @@ document.onkeydown = function (e) {
   }
   if (playing) {
     e.preventDefault();
-    if (k === 13 || k === 32 || k === 415 || k === 19) {
-      if (k === 415) play();
-      else if (k === 19) video.pause();
-      else toggle();
-    }
-    if (k === 37 || k === 39 || k === 412 || k === 417)
-      try {
-        video.currentTime = Math.max(
-          0,
-          Math.min(
-            video.duration || Infinity,
-            video.currentTime + (k === 37 || k === 412 ? -10 : 10)
-          )
-        );
-      } catch (ignore) {}
-    if (k === 413) stop(false);
-    else bar();
+    if (k === 37 || k === 39 || k === 412 || k === 417) seekStep(k);
+    else if (k === 413) stop(false);
+    else if (k === 415) confirmSeek(true);
+    else if (k === 19) { video.pause(); bar(); }
+    else if (k === 13 || k === 32 || k === 179) {
+      if (!e.repeat) {
+        if (k !== 13 && preview !== null) confirmSeek(true);
+        else toggle();
+      }
+    } else if (k === 38 || k === 40 || k === 457) bar();
     return;
   }
   if (document.activeElement.tagName === "INPUT" && k !== 40 && k !== 38)
@@ -750,6 +831,8 @@ document.onkeydown = function (e) {
 document.addEventListener("visibilitychange", function () {
   if (document.hidden && playing) {
     video.pause();
+    hideBar();
+    bar();
     progress(false);
   }
 });

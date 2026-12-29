@@ -17,7 +17,21 @@ with sync_playwright() as pw:
  k('ArrowRight');k('ArrowDown');k('Enter')
  assert p.locator('h1').inner_text()=='Series 7'
  k('Enter');p.wait_for_function('video.currentTime>0.1',timeout=6000)
- k('ArrowRight');k('Escape')
+ assert not p.locator('#bar').is_visible()
+ k('Enter')
+ assert p.locator('#bar').is_visible() and p.evaluate('video.paused')
+ now=p.evaluate('video.currentTime')
+ k('ArrowRight')
+ assert p.evaluate('video.currentTime')==now and p.locator('#seekTime').inner_text()=='0:10'
+ k('Escape')
+ assert p.evaluate('video.currentTime')==now and not p.locator('#seekTime').is_visible()
+ k('ArrowRight');k('Enter')
+ assert p.evaluate('video.paused && video.currentTime===10') and p.locator('#bar').is_visible()
+ k('Enter')
+ assert not p.locator('#bar').is_visible()
+ k('ArrowLeft'); k('Escape')
+ assert p.evaluate('playing && video.currentTime>9') and not p.locator('#bar').is_visible()
+ k('Escape')
  assert 'Resume' in p.locator('.sel').inner_text()
  p.get_by_text('+ My list').click();p.reload();p.get_by_text('My list',exact=True).click()
  assert p.locator('.card').count()==1
