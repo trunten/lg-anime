@@ -1,4 +1,5 @@
 """Build a standalone Tizen widget from the shared Koma interface."""
+from datetime import datetime, timezone
 from pathlib import Path
 import json, subprocess, tempfile, shutil, zipfile, hashlib
 from xml.etree import ElementTree as ET
@@ -8,6 +9,8 @@ root=here.parent
 app=root/'app'
 release=json.loads((here/'latest.json').read_text())
 assert ET.parse(here/'config.xml').getroot().attrib['version']==release['version']
+release.pop('store',None)
+assert release['file']=='Koma_TV_'+release['version']+'.wgt'
 dest=here/release['file']
 def section(source,start,end,new):
     assert source.count(start)==1,start
@@ -66,13 +69,21 @@ with tempfile.TemporaryDirectory() as folder:
     updates=section(updates,'  function openChannel()', '  function notify()', '''  function offer(m) {
     pending = null;
     show("Koma TV v"+m.version+" is available",m.notes,
-      "Download the Samsung widget from github.com/trunten/lg-anime and upload it through TV-Store.");
+      "Choose Update in TV-Store. If Koma is missing, add the Koma TV source in Apps2Samsung first.");
+    button("Open in TV-Store", openStore);
     button("Remind me later", close);
-    button("Open TV-Store", openStore);
+    select(0);
   }
   function openStore() {
     function fail(){ status.textContent="Open Apps2Samsung TV-Store from Apps."; }
-    try { tizen.application.launch("A2STVStore.Store",function(){},fail); } catch(e){fail();}
+    function launchStore(){
+      try { tizen.application.launch("A2STVStore.Store",close,fail); } catch(e){fail();}
+    }
+    try {
+      var data=new tizen.ApplicationControlData("app",["KomaTVqn90.Player"]);
+      var control=new tizen.ApplicationControl("http://tizen.org/appcontrol/operation/default",null,null,null,[data]);
+      tizen.application.launchAppControl(control,"A2STVStore.Store",close,launchStore);
+    } catch(e){launchStore();}
   }
 ''')
     updates=section(updates,'    if (installed) {','    manual = requested;', '')
@@ -83,4 +94,14 @@ with tempfile.TemporaryDirectory() as folder:
     with zipfile.ZipFile(dest,'w',compression=zipfile.ZIP_DEFLATED) as package:
         for f in sorted(out.rglob('*')):
             if f.is_file(): package.writestr(str(f.relative_to(out)),f.read_bytes())
-print(dest.name,hashlib.sha256(dest.read_bytes()).hexdigest())
+# Publish metadata from the actual final package, after compression.
+with zipfile.ZipFile(dest) as package:
+    widget=ET.fromstring(package.read('config.xml'))
+    entry=widget.find('{http://tizen.org/ns/widgets}application')
+    assert entry.attrib['id']=='KomaTVqn90.Player' and entry.attrib['package']=='KomaTVqn90'
+    assert widget.attrib['version']==release['version']
+    release['store']=dict(size=dest.stat().st_size,sha256=hashlib.sha256(dest.read_bytes()).hexdigest(),
+                          required=entry.attrib['required_version'],
+                          published=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+(here/'latest.json').write_text(json.dumps(release,indent=2,ensure_ascii=False)+'\n')
+print(dest.name,release['store']['sha256'])

@@ -34,7 +34,7 @@ Only bundled code runs. Xanime permits xanime.me and a single subdomain for look
 
 The [original service overview](https://github.com/Braedennn/Koma-Stream/blob/main/servers/README.md) describes local AniVault playback and AllAnime catalogue/audio counts. [AniVault routes](https://github.com/Braedennn/Koma-Stream/blob/main/servers/anivault-scraper/src/routes.ts) list AnimeHeaven, Anikoto and DesiDub. Integrating the whole service would add a local server and proxy dependency. The [extra adapters](https://github.com/Braedennn/Koma-Stream/blob/main/server/stream-providers.js) use Xanime for subs only because of unreliable dub labels and leave Anigato disabled pending permission. These TV builds retain the existing Xanime sub and dub choices. Other possibilities include [Jikan](https://github.com/jikan-me/jikan-rest) for catalogue metadata with MAL ID matching and [Jellyfin](https://jellyfin.org/) for a personal media library. None of the alternatives are enabled or verified for playback here.
 
-## Playback controls · v0.5.0
+## Playback controls · v0.5.1
 
 On LG and Samsung use Up or Down to see elapsed, remaining and total time. Controls hide after five seconds during playback and stay visible while paused. Play hides them immediately.
 
@@ -42,18 +42,43 @@ On LG and Samsung use Up or Down to see elapsed, remaining and total time. Contr
 - OK jumps to the marker and preserves the play or pause state. Play jumps and resumes. Back cancels the preview. During playback, five seconds of inactivity also cancels a preview.
 - Without a preview, OK toggles playback and Back exits. Try these controls in Diagnostics → Play local test.
 
-## Samsung Tizen 8+ · standalone preview
+## Samsung Tizen 8+ · TV-Store updates
 
-[Download Koma TV 0.5.0 for Samsung](https://raw.githubusercontent.com/trunten/lg-anime/main/samsung/Koma_TV_0.5.0.wgt). The standalone widget targets the 2024 QN90D. Hardware testing is pending. It does not require TizenBrew.
+Add this signed source once in Apps2Samsung on your phone or computer.
+
+```text
+https://koma.trunten-atp.workers.dev/repository.json.signed
+```
+
+1. Open **Your sources** and add the URL above. Check **Koma TV** by **trunten** and compare the full key fingerprint below.
+2. Select your TV and use **Send sources to TV** under TV-Store or Toolbox. Confirm **Add source** on the TV after checking the fingerprint again.
+3. Open TV-Store, find **Koma TV** from the Koma TV source and install it. If the previous copy was uploaded manually, choose **Install from Koma TV instead** when offered. Keep the same author certificate and avoid uninstalling first, which can erase local data.
+4. Use **Update** or **Update all** in TV-Store for future releases. From Koma 0.5.1 onwards the update prompt can open the app listing directly on TV-Store 0.3.28 or newer. If it opens the main store, choose Koma TV there.
+
+Public key fingerprint (SHA-256)
+
+```text
+9235bf34d5fb419ed37ed3c8706d132bb6110677fed18ed85efbde1702d55fb3
+```
+
+### Manual installation fallback
+
+[Download Koma TV 0.5.1 for Samsung](https://raw.githubusercontent.com/trunten/lg-anime/main/samsung/Koma_TV_0.5.1.wgt). The standalone widget targets the 2024 QN90D. Hardware testing is pending. It does not require TizenBrew.
 
 1. Save the WGT to your phone or computer on the same Wi-Fi as the TV.
 2. In Apps2Samsung TV-Store on the TV, go to Settings → Install your own app. Scan the QR code there or visit http://TV-IP:8077/upload using the TV's local address.
 3. Send the file. Confirm Koma TV, package KomaTVqn90, then choose Install on this TV. An armed TV-Store signs the widget locally. Keep the same author certificate for future updates.
 4. Open Koma TV from Samsung Apps. In Diagnostics try Play local test and Check connections, then test an episode you have permission to watch. Navigation, AVPlay and installation need verification on the physical TV.
 
-The Samsung build checks its own [release feed](https://trunten.github.io/lg-anime/samsung/latest.json) and shows release notes. For updates upload the new widget through TV-Store. The LG Homebrew feed remains separate. A bundled lookup service listens only on the TV's loopback interface. Samsung AVPlay handles streams with HTML video fallback.
+The Samsung build checks its own [release feed](https://trunten.github.io/lg-anime/samsung/latest.json) and shows release notes. The signed source above handles future updates after you select it in TV-Store. The LG Homebrew feed remains separate. A bundled lookup service listens only on the TV's loopback interface. Samsung AVPlay handles streams with HTML video fallback.
 
 To build the Samsung widget, run sh assets.sh and then python3 samsung/build.py at the repository root. Run CHROME=/usr/bin/chromium python3 samsung/test.py with Playwright for the simulated device checks. Keep samsung/config.xml and samsung/latest.json in sync when making a new release and retain previous widgets.
+
+### Publishing Samsung releases
+
+The Samsung build writes the final widget size, SHA-256, Tizen requirement and build date into samsung/latest.json. Commit the versioned widget and generated feed together. Never replace published widget bytes under the same version. Run `node samsung/check_store.mjs` before publishing and `node samsung/check_store.mjs --live` after GitHub refreshes.
+
+The dedicated Cloudflare Worker `koma` runs samsung/store.mjs. It reads only the public main-branch Samsung feed, signs on demand in five-minute time windows and serves the Apps2Samsung manifest and adjacent public key. No cron job or PC is needed. Normal releases need no Worker deployment. Preserve the SIGNING_KEY secret and PUBLIC_KEY binding when updating Worker code. The private key was generated in Cloudflare's execution environment and stored as a Worker secret. Losing it requires a new key and source approval. The public copy is in samsung/repository.pem. Protect write access to main, since published builds are trusted by the source.
 
 ## LG Homebrew Channel on a rooted TV
 

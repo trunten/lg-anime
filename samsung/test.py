@@ -82,6 +82,21 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
     click("Check for updates")
     p.locator('#updates').get_by_text('You’re up to date').wait_for()
     key(10009)
+    metadata['version']='9.9.9'
+    p.evaluate("""() => {
+      tizen.ApplicationControlData=function(k,v){this.key=k;this.value=v};
+      tizen.ApplicationControl=function(op,a,b,c,d){this.data=d};
+      tizen.application.launchAppControl=function(control,id,ok){
+        window.link=[id,control.data[0].key,control.data[0].value[0]];ok();
+      }
+    }""")
+    click("Check for updates")
+    click("Open in TV-Store")
+    assert p.evaluate('link')==['A2STVStore.Store','app','KomaTVqn90.Player']
+    p.evaluate('delete tizen.application.launchAppControl')
+    click("Check for updates")
+    click("Open in TV-Store")
+    assert p.evaluate('calls.includes("A2STVStore.Store")')
     click("Search")
     p.keyboard.press('Enter')
     p.keyboard.type('test')

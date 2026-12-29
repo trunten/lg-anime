@@ -183,7 +183,7 @@ var komaUpdates = (function () {
         if (manual) offer(m);
         else { pending = m; notify(); }
       } else if (manual) {
-        show("You’re up to date", komaRelease.notes, "No newer release is available.");
+        show("You’re up to date", komaRelease.notes, "Installed version   •   "+komaRelease.version);
         button("Back", close);
       }
     }

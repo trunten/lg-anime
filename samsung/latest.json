@@ -1,9 +1,15 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "notes": [
-    "Pair your AniList account by QR from the AniList tab.",
-    "Sync My list, ratings and finished episodes across devices.",
-    "Choose whether to import local titles. Sign out to return to your local list."
+    "Get Koma updates through the signed Koma TV source in Apps2Samsung.",
+    "Open Koma’s TV-Store page from the update prompt.",
+    "Check for updates now shows the installed version when up to date."
   ],
-  "file": "Koma_TV_0.5.0.wgt"
+  "file": "Koma_TV_0.5.1.wgt",
+  "store": {
+    "size": 2053182,
+    "sha256": "f52aef3059887810dcda3f0a86e9c0a70da3603eeeba2e9864dfaf539e46dc80",
+    "required": "8.0",
+    "published": "2026-12-29T03:41:05Z"
+  }
 }

@@ -1,8 +1,7 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "notes": [
-    "Pair your AniList account by QR from the AniList tab.",
-    "Sync My list, ratings and finished episodes across devices.",
-    "Choose whether to import local titles. Sign out to return to your local list."
+    "Check for updates now shows the installed version when Koma is up to date.",
+    "The LG Homebrew update process stays the same."
   ]
 }

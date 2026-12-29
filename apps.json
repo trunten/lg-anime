@@ -3,26 +3,25 @@
     {
       "id": "org.koma.uj",
       "title": "Koma TV",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "iconUri": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/icon.png",
       "shortDescription": "Experimental standalone anime client for LG webOS 3.5. Includes local playback and connectivity tests. Live playback is unverified.",
       "manifest": {
         "id": "org.koma.uj",
         "title": "Koma TV",
-        "version": "0.5.0",
+        "version": "0.5.1",
         "iconUri": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/icon.png",
         "type": "web",
         "rootRequired": false,
         "appDescription": "Experimental standalone anime client for LG webOS 3.5. Includes local playback and connectivity tests. Live playback is unverified.",
         "sourceUrl": "https://github.com/trunten/lg-anime",
-        "ipkUrl": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/org.koma.uj_0.5.0_all.ipk",
+        "ipkUrl": "https://raw.githubusercontent.com/trunten/lg-anime/main/homebrew/org.koma.uj_0.5.1_all.ipk",
         "ipkHash": {
-          "sha256": "3f718a431b84e5fb2b9910467d9494f362991c6da7430579c6a22d7a6e8e72a0"
+          "sha256": "d0af59ae82f83965c5cd1081ea2d7bf026446f66ac475bc40b0455a05cec5d5e"
         },
         "releaseNotes": [
-          "Pair your AniList account by QR from the AniList tab.",
-          "Sync My list, ratings and finished episodes across devices.",
-          "Choose whether to import local titles. Sign out to return to your local list."
+          "Check for updates now shows the installed version when Koma is up to date.",
+          "The LG Homebrew update process stays the same."
         ]
       }
     }
