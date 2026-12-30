@@ -1,4 +1,4 @@
-// Public, read-only Apps2Samsung v1 repository. Only the two fixed main-branch feeds can publish.
+// Public, read-only Apps2Samsung v1 repository. Only the three fixed main-branch feeds can publish.
 const github = "https://github.com/trunten/lg-anime";
 const raw = "https://raw.githubusercontent.com/trunten/lg-anime/main/samsung/";
 const metadata = raw + "latest.json";
@@ -18,13 +18,13 @@ export function manifest(m, now) {
     package_version:v,app_id:"KomaTVqn90.Player",package_id:"KomaTVqn90",required_version:s.required};
   const release={tag_name:"v"+v,name:"Koma TV "+v,published_at:s.published,assets:[asset]};
   return {schemaVersion:1,repository:{id:"io.github.trunten.koma",name:"Trunten TV",maintainer:"trunten",
-    description:"Koma TV and Matchday for Samsung Tizen.",homepage:github},
+    description:"Koma TV, Matchday and Bingo Buddies for Samsung Tizen.",homepage:github},
     generatedAt:new Date(Math.floor(now/300000)*300000).toISOString(),
     providers:[{id:"koma-tv",category:"media",url:metadata,source_url:github,displayName:"Koma TV",
       take:1,ok:true,latestTag:release.tag_name,releases:[release]}]};
 }
 // Workers on this compatibility date support manual redirects. Reject 3xx
-// responses explicitly so neither upstream can redirect signing elsewhere.
+// responses explicitly so no upstream can redirect signing elsewhere.
 const matchRepo="https://github.com/trunten/matchday";
 const matchRaw="https://raw.githubusercontent.com/trunten/matchday/main/samsung/";
 export function matchProvider(m){
@@ -38,6 +38,18 @@ export function matchProvider(m){
   Object.assign(entry.assets[0],{name:file,browser_download_url:matchRaw+file,
     app_id:"PLExtHigh1.PLExtendedHighlights",package_id:"PLExtHigh1"});
   return {...checked,id:"matchday",displayName:"Matchday",url:matchRaw+"latest.json",source_url:matchRepo};
+}
+const bingoRepo="https://github.com/trunten/tv-bingo";
+const bingoRaw="https://raw.githubusercontent.com/trunten/tv-bingo/main/samsung/";
+export function bingoProvider(m){
+  const {version:v,file,store:s}=m;
+  if(typeof v!=="string" || file!=="Bingo_Buddies_"+v+".wgt") throw Error("Invalid Bingo Buddies release");
+  const checked=manifest({version:v,store:s,file:"Koma_TV_"+v+".wgt"},0).providers[0];
+  const entry=checked.releases[0];
+  entry.name="Bingo Buddies "+v;
+  Object.assign(entry.assets[0],{name:file,browser_download_url:bingoRaw+file,
+    app_id:"BingoBuds1.BingoBuddies",package_id:"BingoBuds1"});
+  return {...checked,id:"bingo-buddies",category:"games",displayName:"Bingo Buddies",url:bingoRaw+"latest.json",source_url:bingoRepo};
 }
 async function readRelease(urls,parse) {
   for (const url of urls) {
@@ -54,11 +66,13 @@ async function readRelease(urls,parse) {
   throw Error("No valid release");
 }
 async function release(){
-  const [k,m]=await Promise.all([
+  const [k,m,b]=await Promise.all([
     readRelease([metadata,"https://trunten.github.io/lg-anime/samsung/latest.json"],data=>manifest(data,Date.now())),
-    readRelease([matchRaw+"latest.json","https://trunten.github.io/matchday/samsung/latest.json"],matchProvider).catch(()=>null)
+    readRelease([matchRaw+"latest.json","https://trunten.github.io/matchday/samsung/latest.json"],matchProvider).catch(()=>null),
+    readRelease([bingoRaw+"latest.json","https://trunten.github.io/tv-bingo/samsung/latest.json"],bingoProvider).catch(()=>null)
   ]);
   if(m) k.providers.push(m);
+  if(b) k.providers.push(b);
   return k;
 }
 let key;
@@ -80,3 +94,4 @@ export default {
     }
   }
 };
+
