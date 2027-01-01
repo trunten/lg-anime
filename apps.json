@@ -24,6 +24,31 @@
           "The LG Homebrew update process stays the same."
         ]
       }
+    },
+    {
+      "id": "org.trunten.dispute",
+      "title": "Trivial Dispute",
+      "version": "0.2.0",
+      "iconUri": "https://raw.githubusercontent.com/trunten/trivial-dispute/main/homebrew/icon.png",
+      "shortDescription": "A courtroom party game for 3–6 players or teams. Play on one screen or vote with phones on your home network.",
+      "manifest": {
+        "id": "org.trunten.dispute",
+        "title": "Trivial Dispute",
+        "version": "0.2.0",
+        "iconUri": "https://raw.githubusercontent.com/trunten/trivial-dispute/main/homebrew/icon.png",
+        "type": "web",
+        "rootRequired": false,
+        "appDescription": "A courtroom party game for 3–6 players or teams. Play on one screen or vote with phones on your home network.",
+        "sourceUrl": "https://github.com/trunten/trivial-dispute",
+        "ipkUrl": "https://raw.githubusercontent.com/trunten/trivial-dispute/main/homebrew/org.trunten.dispute_0.2.0_all.ipk",
+        "ipkHash": {
+          "sha256": "b6f0749773d1a89b7c56d620830ac529bdfb653c2148b3c8f204c3eea7705425"
+        },
+        "releaseNotes": [
+          "Mix UK Standard, USA, Science and your own JSON question packs.",
+          "Scan a code to send a pack from your phone, or enter a pack code or HTTPS link."
+        ]
+      }
     }
   ]
 }
