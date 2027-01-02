@@ -28,25 +28,25 @@
     {
       "id": "org.trunten.dispute",
       "title": "Trivial Dispute",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "iconUri": "https://raw.githubusercontent.com/trunten/trivial-dispute/main/homebrew/icon.png",
       "shortDescription": "A courtroom party game for 3–6 players or teams. Play on one screen or vote with phones on your home network.",
       "manifest": {
         "id": "org.trunten.dispute",
         "title": "Trivial Dispute",
-        "version": "0.3.2",
+        "version": "0.3.3",
         "iconUri": "https://raw.githubusercontent.com/trunten/trivial-dispute/main/homebrew/icon.png",
         "type": "web",
         "rootRequired": false,
         "appDescription": "A courtroom party game for 3–6 players or teams. Play on one screen or vote with phones on your home network.",
         "sourceUrl": "https://github.com/trunten/trivial-dispute",
-        "ipkUrl": "https://raw.githubusercontent.com/trunten/trivial-dispute/main/homebrew/org.trunten.dispute_0.3.2_all.ipk",
+        "ipkUrl": "https://raw.githubusercontent.com/trunten/trivial-dispute/main/homebrew/org.trunten.dispute_0.3.3_all.ipk",
         "ipkHash": {
-          "sha256": "4d403a157d57879b9f8ed29dec3c7d40d53523eec5a220b63072da8a7bcd0b0d"
+          "sha256": "8df77a1c9763239cabd1c6d3df884396c6d9dce034e9abf27251bb126510bfd7"
         },
         "releaseNotes": [
           "Before updating, keep a copy of your imported files. Local storage may reset on some webOS versions.",
-          "Switch between TV + phones and One screen with one press. The setup controls stay in place."
+          "Updated title artwork with the badger’s fingertips wrapping around the far edge of the paper."
         ]
       }
     }
